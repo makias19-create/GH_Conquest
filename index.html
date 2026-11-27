@@ -156,9 +156,46 @@ body[data-scr=scr-board] .scr{max-width:none}
 .flg .cnt{position:absolute;right:-8px;top:-8px;min-width:20px;height:20px;border-radius:10px;background:#1F1B16;color:#FFFDF8;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 4px}
 #b-ov .flg{width:48px;height:48px;margin:-44px 0 0 -11px}
 #scr-setup.m-flag .land-only,#scr-setup.m-land .flag-only{display:none!important}
+#scr-setup.m-flag.a-poly .rect-only,#scr-setup.m-flag:not(.a-poly) .poly-only,#scr-setup.m-land .poly-only{display:none!important}
 .tlist{display:flex;flex-direction:column;gap:4px;font-size:15px}
 .tlist div{display:flex;gap:8px;align-items:center}
 #b-grid .zl{font-size:18px}
+.kfield.poly{background:#B9AE97}
+.kfield .farea{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:8px}
+.kfield .alb{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:900;color:#5A4410;white-space:nowrap;pointer-events:none;opacity:.8;z-index:1}
+.kfield .alb.st{color:#6B5413;opacity:.9}
+.kfield .alb.bl{display:flex;flex-direction:column;align-items:center;background:rgba(255,253,248,.85);border:1.5px solid #8A7B63;border-radius:8px;padding:2px 7px;opacity:1;font-size:12px;color:#1F1B16}
+.kfield .alb.bl i{font-style:normal;font-weight:700;font-size:11px;color:#5A4410}
+#b-grid .alb{font-size:17px}#b-grid .alb.bl{font-size:19px}#b-grid .alb.bl i{font-size:16px}
+.kfield.poly ~ .ov .flg{width:28px;height:28px;margin:-26px 0 0 -7px}
+#b-grid.poly ~ .ov .flg{width:44px;height:44px;margin:-40px 0 0 -10px}
+.mon{transition:left 1s linear,top 1s linear}
+/* 학교 활동 구역은 넓어서 '내 주변 크게' 보기 */
+.zw{position:relative;transform-origin:0 0;transition:transform .35s ease}
+.gbox.zoomed{overflow:hidden;border-radius:14px}
+.gbox.zoomed .flg{transform:scale(calc(1 / var(--z)));transform-origin:7px 26px}
+.gbox.zoomed .mon{transform:scale(calc(1 / var(--z)));transform-origin:17px 27px}
+.gbox.zoomed .pdot,.gbox.zoomed .ptarget{transform:scale(calc(1 / var(--z)))}
+.gbox.zoomed .alb{transform:translate(-50%,-50%) scale(calc(1 / var(--z)))}
+.gbox.zoomed .zl{display:none}
+.gbox.zoomed .flg.near,.gbox.zoomed .mon.near{animation:none}
+.zbtn{position:absolute;right:10px;bottom:10px;z-index:5;border:2px solid #1F1B16;background:#FFFDF8;border-radius:10px;padding:6px 10px;font-weight:900;font-size:14px;font-family:inherit;cursor:pointer}
+.qrlist{display:flex;flex-direction:column;gap:6px}
+.qrlist div{display:flex;gap:8px;align-items:center;font-size:15px;flex-wrap:wrap}
+.qrlist .ok{color:var(--ok);font-weight:900}
+.qrlist code{font-size:15px;font-weight:900;letter-spacing:2px;background:#EFE8DA;border-radius:6px;padding:1px 6px}
+#print{display:none}
+@media print{
+  body>*:not(#print){display:none!important}
+  #print{display:block!important}
+  .qcard{box-sizing:border-box;height:13.6cm;border:2px dashed #8A7B63;border-radius:12px;padding:18px 22px;margin:0 0 .6cm;display:flex;gap:22px;align-items:center;page-break-inside:avoid;break-inside:avoid;font-family:inherit}
+  .qcard img{width:7.2cm;height:7.2cm;image-rendering:pixelated}
+  .qcard .t{font-size:30px;font-weight:900}
+  .qcard .pl{font-size:22px;font-weight:700;margin-top:6px}
+  .qcard .sj{display:inline-block;font-size:20px;font-weight:900;border-radius:8px;padding:2px 10px;margin-top:10px}
+  .qcard .cd{font-size:44px;font-weight:900;letter-spacing:10px;margin-top:14px}
+  .qcard .hw{font-size:15px;margin-top:10px;line-height:1.5}
+}
 #scr-setup.m-flag span.land-only{display:none}
 .tlist .r{width:26px;font-weight:900;text-align:right}
 .tlist .p{margin-left:auto;font-weight:900}
@@ -270,7 +307,8 @@ code{background:#EFE8DA;border-radius:6px;padding:1px 6px;font-size:.92em}
         <label class="f land-only">방어막 최대<select id="s-sx"><option value="1">1겹</option><option value="2">2겹</option><option value="3">3겹</option></select></label>
       </div>
       <label class="row" style="gap:8px;font-weight:700"><input type="checkbox" id="s-st"> 북쪽 스탠드를 대기·출발 구역으로 표시 (운동장 바로 위, 92.6m × 10.7m)</label>
-      <label class="row land-only" style="gap:8px;font-weight:700"><input type="checkbox" id="s-mon"> 교과 몬스터 등장 (운동장 곳곳에 몬스터가 나타나고, 가까이 가서 문제를 맞히면 잡아요)</label>
+      <p class="note flag-only" id="s-lesson"></p>
+      <label class="row" style="gap:8px;font-weight:700"><input type="checkbox" id="s-mon"> <span class="land-only">교과 몬스터 등장 (운동장 곳곳에 몬스터가 나타나고, 가까이 가서 문제를 맞히면 잡아요)</span><span class="flag-only">돌아다니는 교과 몬스터 (실외를 천천히 돌아다니는 몬스터에게 10m 안으로 다가가 문제를 맞히면 잡아요 · 일반 +5, 희귀 +10, 전설 +20)</span></label>
       <div id="s-clsnames" class="two"></div>
     </div>
 
@@ -283,11 +321,13 @@ code{background:#EFE8DA;border-radius:6px;padding:1px 6px;font-size:.92em}
 
     <div class="card stack">
       <div class="sec-h"><span class="n">3</span><h2>운동장 위치<span class="land-only">와 칸</span></h2></div>
-      <p class="muted">지도를 운동장으로 옮긴 뒤 ‘지도 가운데로 옮기기’를 누르고, 가로·세로·회전을 맞춰 사각형을 운동장에 겹치세요. 빨간 굵은 선이 판의 <b>위쪽</b>이에요.</p>
+      <div class="chips flag-only" id="s-area"><button type="button" class="chip" data-v="poly">학교 활동 구역 (운동장 + 북쪽 건물)</button><button type="button" class="chip" data-v="field">운동장만</button></div>
+      <p class="note flag-only poly-only">선생님이 브이월드에 그린 구역이에요: 운동장·스탠드, 북쪽 건물과 건물 앞 마당, 둘을 잇는 보도·건널목(차도·주차 공간 제외). 실외에는 GPS 깃발, 북쪽 건물 안에는 QR 깃발이 놓여요. 활동 구역 넓이 약 13,900㎡(건물 약 4,100㎡).</p>
+      <p class="muted rect-only">지도를 운동장으로 옮긴 뒤 ‘지도 가운데로 옮기기’를 누르고, 가로·세로·회전을 맞춰 사각형을 운동장에 겹치세요. 빨간 굵은 선이 판의 <b>위쪽</b>이에요.</p>
       <div id="s-map"></div>
       <div id="s-mapfail" class="mapfail" hidden>지도를 불러오지 못했어요(인터넷 연결 또는 지도 서버 차단). 운동장 가운데의 위도·경도를 직접 넣어도 돼요. 구글 지도에서 운동장 가운데를 길게 누르면 위도·경도가 보여요.</div>
-      <div class="row"><button class="btn sm" id="s-here">지도 가운데로 옮기기</button><button class="btn sm" id="s-me">내 위치로</button><button class="btn sm" id="s-sat">위성 / 일반 지도</button></div>
-      <div class="two">
+      <div class="row"><button class="btn sm rect-only" id="s-here">지도 가운데로 옮기기</button><button class="btn sm rect-only" id="s-me">내 위치로</button><button class="btn sm" id="s-sat">위성 / 일반 지도</button></div>
+      <div class="two rect-only">
         <label class="f">가운데 위도<input type="number" step="0.000001" id="s-lat"></label>
         <label class="f">가운데 경도<input type="number" step="0.000001" id="s-lng"></label>
         <label class="f">가로 (m)<input type="number" min="20" max="400" id="s-w"></label>
@@ -301,11 +341,16 @@ code{background:#EFE8DA;border-radius:6px;padding:1px 6px;font-size:.92em}
 
     <div class="card stack flag-only">
       <div class="sec-h"><span class="n">4</span><h2>깃발</h2></div>
-      <p class="muted">깃발은 운동장 가장자리에서 6m 안쪽에, 서로 떨어지게 자동으로 놓여요. 학생은 깃발에서 12m 안으로 가면 문제를 풀 수 있어요. 깃발 위치는 학생 화면 지도에 모두 보여요.</p>
+      <p class="muted">실외 깃발(GPS)은 활동 구역 가장자리에서 5~6m 안쪽에, 건물·스탠드를 피해 서로 떨어지게 자동으로 놓여요. 학생은 깃발에서 12m 안으로 가면 문제를 풀 수 있어요. 깃발 위치는 학생 화면 지도에 모두 보여요.</p>
       <div class="two">
-        <label class="f">처음 깃발 수<select id="s-fn"><option value="8">8개</option><option value="12">12개</option><option value="16">16개</option><option value="20">20개</option></select></label>
+        <label class="f">처음 깃발 수<select id="s-fn"><option value="8">8개</option><option value="12">12개</option><option value="16">16개</option><option value="20">20개</option><option value="24">24개</option></select></label>
         <label class="row" style="gap:8px;font-weight:700;align-self:end"><input type="checkbox" id="s-fg"> 금깃발 (게임 40%·70% 시점에 나타남, 문제 2개 연속)</label>
       </div>
+      <div class="two poly-only">
+        <label class="f">건물 안 QR 깃발<select id="s-qn"><option value="0">없음</option><option value="4">4개</option><option value="6">6개</option><option value="8">8개</option><option value="10">10개</option><option value="12">12개</option></select></label>
+        <label class="f">QR 카드를 붙일 곳 (한 줄에 하나)<textarea id="s-qp" rows="4" style="font-size:15px"></textarea></label>
+      </div>
+      <p class="muted poly-only" style="font-size:14px">QR 깃발은 게임을 만들 때마다 새 코드가 생겨요(지난 게임 카드 사진으로는 못 찾음). 게임을 만든 뒤 ‘QR 카드 인쇄’로 뽑아 붙이세요. 과목은 고른 과목이 돌아가며 정해져요.</p>
       <div class="row"><button class="btn sm" id="s-fshuf" type="button">깃발 위치 다시 섞기</button></div>
       <div class="grid-wrap"><div class="gbox" style="max-width:680px"><div id="s-field" class="kfield"></div><div class="ov" id="s-fov" aria-hidden="true"></div></div></div>
       <p class="muted" id="s-finfo"></p>
@@ -359,6 +404,8 @@ code{background:#EFE8DA;border-radius:6px;padding:1px 6px;font-size:.92em}
         <div class="row"><button class="btn sm" data-copy="#sh-link-b">링크 복사</button><button class="btn sm pri" id="sh-open-b">큰 화면 새 탭으로 열기</button></div>
       </div>
     </div>
+    <div class="card stack" id="sh-qrf" hidden></div>
+    <p class="note" id="sh-lesson" hidden></p>
     <div class="row"><button class="btn sm" id="sh-export">게임 파일로 저장</button><button class="btn sm" id="sh-edit">설정 고쳐서 새로 만들기</button></div>
   </div>
 </section>
@@ -389,7 +436,7 @@ code{background:#EFE8DA;border-radius:6px;padding:1px 6px;font-size:.92em}
     <div id="p-ev" class="evstrip" hidden></div>
   </div>
   <div class="stack">
-    <div class="grid-wrap"><div class="gbox" id="p-gbox"><div class="stz" id="p-stz" hidden>북쪽 스탠드 · 대기·출발 구역</div><div id="p-grid" class="kgrid"></div><div class="ov" id="p-ov" aria-hidden="true"></div></div></div>
+    <div class="grid-wrap"><div class="gbox" id="p-gbox"><div class="stz" id="p-stz" hidden>북쪽 스탠드 · 대기·출발 구역</div><div class="zw" id="p-zw"><div id="p-grid" class="kgrid"></div><div class="ov" id="p-ov" aria-hidden="true"></div></div><button type="button" class="zbtn" id="p-zoom" hidden>내 주변 크게</button></div></div>
     <div class="row" style="gap:8px;align-items:stretch"><p id="p-pos" class="note" style="flex:1;min-width:200px"></p><button class="btn sm" id="p-rules" type="button">규칙</button><button class="btn sm" id="p-dex" type="button">도감</button></div>
     <div class="card stack" id="p-monbox" hidden></div>
     <div class="card stack" id="p-end" hidden></div>
@@ -398,6 +445,7 @@ code{background:#EFE8DA;border-radius:6px;padding:1px 6px;font-size:.92em}
       <button class="actbtn" id="p-act" disabled>칸으로 가세요</button>
       <p id="p-msg" class="fb" aria-live="polite"></p>
     </div>
+    <div class="card stack" id="p-qrbox" hidden></div>
     <div class="card stack"><h2 style="font-size:17px">최근 소식</h2><div class="feed" id="p-feed"></div></div>
     <div class="legend" id="p-legend"></div>
     <div class="row" id="p-solo" hidden style="justify-content:space-between"><span class="muted" id="p-solo-t"></span><button class="btn sm" id="p-quit">그만하기</button></div>
@@ -467,6 +515,21 @@ code{background:#EFE8DA;border-radius:6px;padding:1px 6px;font-size:.92em}
     </div>
   </div>
 </section>
+
+<!-- ===================== QR·코드 입력 창 ===================== -->
+<div class="modal" id="qrm" hidden role="dialog" aria-modal="true" aria-labelledby="qr-h">
+  <div class="sheet stack" style="gap:12px">
+    <h2 id="qr-h" style="font-size:20px">건물 안 QR 깃발</h2>
+    <div id="qr-cam" hidden><video id="qr-video" playsinline muted style="width:100%;max-height:300px;border-radius:12px;background:#1F1B16"></video><p class="muted" style="font-size:14px;margin-top:6px">QR 카드를 네모 안에 비춰 주세요.</p></div>
+    <p class="muted" id="qr-tip" style="font-size:15px"></p>
+    <label class="f">카드 아래 코드 4글자<input type="text" id="qr-code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font-size:24px;letter-spacing:6px;text-transform:uppercase;text-align:center"></label>
+    <p id="qr-msg" class="fb" aria-live="polite"></p>
+    <div class="row"><button class="btn pri" id="qr-ok" type="button" style="flex:1">확인</button><button class="btn" id="qr-close" type="button">닫기</button></div>
+  </div>
+</div>
+
+<!-- ===================== QR 카드 인쇄 ===================== -->
+<div id="print" hidden></div>
 
 <!-- ===================== 문제 창 ===================== -->
 <div class="modal" id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="q-text">
@@ -966,40 +1029,156 @@ var RULES = (function () {
   var FLAG_PTS = [10, 20], FLAG_FIRST = [5, 10], FLAG_NEED = [1, 2], FLAG_REACH = 12;
   function isFlag(cfg) { return cfg && cfg.mode === 'flag'; }
   function flagOn(cfg, state, i) { var f = cfg.fl[i]; return !!f && (f[4] || 0) * 1000 <= state.el; }
-  /* 깃발 자동 배치: 운동장 가장자리 6m 안쪽, 서로 떨어지게, 과목은 돌아가며. 금깃발은 게임 40%·70%에 나타남 */
+  /* ---- 활동 구역 모양 (cfg.poly: 다각형, cfg.bld: 건물[이름, 다각형], cfg.st: 대기·출발 구역) ---- */
+  function inPoly(P, x, y) {
+    var inside = false;
+    for (var i = 0, j = P.length - 1; i < P.length; j = i++) {
+      var xi = P[i][0], yi = P[i][1], xj = P[j][0], yj = P[j][1];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  }
+  function edgeDist(P, x, y) {
+    var best = 1e9;
+    for (var i = 0, j = P.length - 1; i < P.length; j = i++) {
+      var ax = P[j][0], ay = P[j][1], bx = P[i][0], by = P[i][1], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy;
+      var t = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0;
+      best = Math.min(best, Math.hypot(x - ax - t * dx, y - ay - t * dy));
+    }
+    return best;
+  }
+  function inStartZone(cfg, x, y, pad) { var z = cfg.st; if (!z) return false; return Math.abs(x - z.x) <= z.w / 2 + pad && Math.abs(y - z.y) <= z.h / 2 + pad; }
+  function inBuilding(cfg, x, y, pad) {
+    return (cfg.bld || []).some(function (b) { return inPoly(b[1], x, y) || (pad > 0 && edgeDist(b[1], x, y) < pad); });
+  }
+  /* 학생이 활동 구역 안에 있나 (다각형이 없으면 운동장 직사각형) */
+  function inArea(cfg, x, y) { return cfg.poly ? inPoly(cfg.poly, x, y) : Math.abs(x) <= cfg.w / 2 && Math.abs(y) <= cfg.h / 2; }
+  /* GPS 깃발·몬스터를 둘 수 있는 실외 자리: 구역 안, 경계에서 m 이상, 건물·대기 구역 밖 */
+  function outdoorOk(cfg, x, y, m) {
+    if (cfg.poly) return inPoly(cfg.poly, x, y) && edgeDist(cfg.poly, x, y) >= m && !inBuilding(cfg, x, y, 2) && !inStartZone(cfg, x, y, 3);
+    return Math.abs(x) <= cfg.w / 2 - m && Math.abs(y) <= cfg.h / 2 - m;
+  }
+  function sampleOk(cfg, st, m) {
+    for (var t = 0; t < 4000; t++) { var x = (rnd(st) - 0.5) * cfg.w, y = (rnd(st) - 0.5) * cfg.h; if (outdoorOk(cfg, x, y, m)) return [x, y]; }
+    return [0, 0];
+  }
+  /* 깃발 자동 배치: 실외 자리에 서로 떨어지게, 과목은 돌아가며. 금깃발은 게임 40%·70%에 나타남 */
   function placeFlags(cfg, n, gold, seed) {
-    var st = { rs: seedOf(seed || cfg.g || 'flags') }, out = [], m = 6, total = n + gold, nS = cfg.s.length;
+    var st = { rs: seedOf(seed || cfg.g || 'flags') }, out = [], m = cfg.poly ? 5 : 6, total = n + gold, nS = cfg.s.length;
+    // 놓을 수 있는 넓이 (점을 뿌려 셈)
+    var hit = 0, N = 3000; for (var q = 0; q < N; q++) if (outdoorOk(cfg, (rnd(st) - 0.5) * cfg.w, (rnd(st) - 0.5) * cfg.h, m)) hit++;
+    var area = Math.max(100, cfg.w * cfg.h * hit / N);
     // 후보 여러 개 중 기존 깃발과 가장 먼 곳을 고름 (골고루 퍼짐)
     for (var k = 0; k < total; k++) {
       var best = null, bestD = -1;
       for (var t = 0; t < 80; t++) {
-        var x = -cfg.w / 2 + m + rnd(st) * (cfg.w - 2 * m), y = -cfg.h / 2 + m + rnd(st) * (cfg.h - 2 * m), d = 1e9;
-        out.forEach(function (f) { d = Math.min(d, Math.hypot(f[0] - x, f[1] - y)); });
-        if (d > bestD) { bestD = d; best = [x, y]; }
+        var c = sampleOk(cfg, st, m), d = 1e9;
+        out.forEach(function (f) { d = Math.min(d, Math.hypot(f[0] - c[0], f[1] - c[1])); });
+        if (d > bestD) { bestD = d; best = c; }
       }
       var g = k >= n ? 1 : 0, at = g ? Math.round(durMs(cfg) / 1000 * ((k - n) % 2 ? 0.7 : 0.4)) : 0;
       out.push([best[0], best[1], k % nS, g, at]);
     }
-    // 너무 가까운 깃발끼리 밀어내기 (목표 간격: 고르게 놓았을 때의 95%)
-    var W = cfg.w / 2 - m, H = cfg.h / 2 - m, want = 0.95 * Math.sqrt(2 * (2 * W) * (2 * H) / (Math.sqrt(3) * Math.max(1, total)));
+    // 너무 가까운 깃발끼리 밀어내기 (목표 간격: 고르게 놓았을 때의 95%), 실외 자리를 벗어나면 그대로 둠
+    var want = 0.95 * Math.sqrt(2 * area / (Math.sqrt(3) * Math.max(1, total)));
     for (var it = 0; it < 120; it++) {
       var moved = false;
       for (var a = 0; a < out.length; a++) for (var b = a + 1; b < out.length; b++) {
-        var dx = out[b][0] - out[a][0], dy = out[b][1] - out[a][1], d = Math.hypot(dx, dy) || 0.01;
-        if (d < want) { var push = (want - d) / 2, ux = dx / d, uy = dy / d; out[a][0] -= ux * push; out[a][1] -= uy * push; out[b][0] += ux * push; out[b][1] += uy * push; moved = true; }
+        var dx = out[b][0] - out[a][0], dy = out[b][1] - out[a][1], dd = Math.hypot(dx, dy) || 0.01;
+        if (dd < want) {
+          var push = (want - dd) / 2, ux = dx / dd, uy = dy / dd;
+          var ax = out[a][0] - ux * push, ay = out[a][1] - uy * push, bx = out[b][0] + ux * push, by = out[b][1] + uy * push;
+          if (outdoorOk(cfg, ax, ay, m)) { out[a][0] = ax; out[a][1] = ay; moved = true; }
+          if (outdoorOk(cfg, bx, by, m)) { out[b][0] = bx; out[b][1] = by; moved = true; }
+        }
       }
-      out.forEach(function (f) { f[0] = Math.max(-W, Math.min(W, f[0])); f[1] = Math.max(-H, Math.min(H, f[1])); });
       if (!moved) break;
     }
-    out.forEach(function (f) { f[0] = Math.round(f[0] * 10) / 10; f[1] = Math.round(f[1] * 10) / 10; });
+    out.forEach(function (f) { f[0] = Math.round(f[0]); f[1] = Math.round(f[1]); }); // 1m 단위 (GPS 오차가 더 큼, 링크를 짧게)
     return out;
+  }
+  /* 건물 안 QR 깃발: [x, y, 과목, 0, 0, 1(QR), 장소 이름, 코드 4자] — 위치는 건물 가운데(그림용), 찾기는 코드로 */
+  var QR_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function qrFlags(cfg, places, seed, startSubj) {
+    var st = { rs: seedOf((seed || cfg.g || 'qr') + ':qr') }, used = {}, out = [], b = (cfg.bld || [])[0], cx = 0, cy = 0;
+    if (b) { b[1].forEach(function (p) { cx += p[0]; cy += p[1]; }); cx /= b[1].length; cy /= b[1].length; }
+    places.forEach(function (name, k) {
+      var code; do { code = ''; for (var i = 0; i < 4; i++) code += QR_ABC[Math.floor(rnd(st) * QR_ABC.length)]; } while (used[code]);
+      used[code] = 1;
+      out.push([Math.round(cx), Math.round(cy), ((startSubj || 0) + k) % cfg.s.length, 0, 0, 1, String(name).slice(0, 24), code]);
+    });
+    return out;
+  }
+  function isQR(f) { return !!f && f[5] === 1; }
+  function qrIndex(cfg, code) {
+    code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    for (var i = 0; i < (cfg.fl || []).length; i++) if (isQR(cfg.fl[i]) && cfg.fl[i][7] === code) return i;
+    return -1;
+  }
+  /* 깃발 찾기 몬스터: 실외 자리를 천천히 돌아다님. 위치는 (나타난 시각, 경유점, 속도)로 모든 기기가 똑같이 계산 */
+  var FMON_PTS = [5, 10, 20], FMON_SPEED = 0.5, FMON_MAX = 5;
+  function segOk(cfg, a, b) {
+    var L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / 2));
+    for (var i = 1; i <= n; i++) { var t = i / n; if (!outdoorOk(cfg, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 2)) return false; }
+    return true;
+  }
+  function wander(cfg, state, start) {
+    var w = [start];
+    for (var k = 0; k < 5; k++) {
+      var cur = w[w.length - 1], next = null;
+      for (var t = 0; t < 24 && !next; t++) {
+        var ang = rnd(state) * Math.PI * 2, r = 12 + rnd(state) * 14, c = [cur[0] + Math.cos(ang) * r, cur[1] + Math.sin(ang) * r];
+        if (outdoorOk(cfg, c[0], c[1], 3) && segOk(cfg, cur, c)) next = c;
+      }
+      if (!next) break;
+      w.push(next);
+    }
+    return w.map(function (p) { return [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10]; });
+  }
+  /* 경유점을 따라 갔다가 되돌아오기를 되풀이 */
+  function monPos(m, el) {
+    var w = m.w; if (!w || w.length < 2) return { x: m.x, y: m.y };
+    var seg = [], L = 0;
+    for (var i = 1; i < w.length; i++) { var d = Math.hypot(w[i][0] - w[i - 1][0], w[i][1] - w[i - 1][1]); seg.push(d); L += d; }
+    var s = ((el - m.t) / 1000 * (m.v || FMON_SPEED)) % (2 * L); if (s < 0) s = 0; if (s > L) s = 2 * L - s;
+    for (var j = 0; j < seg.length; j++) {
+      if (s <= seg[j] || j === seg.length - 1) { var f = seg[j] ? Math.min(1, s / seg[j]) : 0; return { x: w[j][0] + (w[j + 1][0] - w[j][0]) * f, y: w[j][1] + (w[j + 1][1] - w[j][1]) * f }; }
+      s -= seg[j];
+    }
+    return { x: w[0][0], y: w[0][1] };
+  }
+  function spawnMonF(cfg, state, t, legend) {
+    var sp, p = sampleOk(cfg, state, 4);
+    if (legend) { var legs = MONSTERS.filter(function (m) { return m.r === 2; }); sp = legs[Math.floor(rnd(state) * legs.length)].id; }
+    else {
+      var key = cfg.s[Math.floor(rnd(state) * cfg.s.length)], rare = rnd(state) < MON_RARE ? 1 : 0;
+      var list = MONSTERS.filter(function (m) { return m.s === key && m.r === rare; });
+      if (!list.length) list = MONSTERS.filter(function (m) { return m.s === key && m.r < 2; });
+      sp = list.length ? list[Math.floor(rnd(state) * list.length)].id : 'spirit:' + key;
+    }
+    var mon = { id: ++state.ms, sp: sp, x: Math.round(p[0] * 10) / 10, y: Math.round(p[1] * 10) / 10, i: -1, t: t, until: t + MON_LIFE + (legend ? 30000 : 0), c: [], v: legend ? 0.35 : FMON_SPEED, w: wander(cfg, state, p) };
+    state.mon.push(mon);
+    if (legend) pushFeed(state, { t: t, c: -1, i: -1, r: 'legend', sp: sp });
+    return mon;
+  }
+  function stepMonstersF(cfg, state) {
+    if (!state.mon) return;
+    var end = durMs(cfg);
+    while (state.mn != null && state.mn <= state.el && state.mn < end - 20000) {
+      var at = state.mn, alive = state.mon.filter(function (m) { return m.until > at; }).length;
+      if (alive < FMON_MAX) spawnMonF(cfg, state, at, false);
+      state.mn = at + MON_GAP[0] + rnd(state) * (MON_GAP[1] - MON_GAP[0]);
+    }
+    if (state.lg != null && state.lg <= state.el) { spawnMonF(cfg, state, state.lg, true); state.lg = null; }
+    state.mon = state.mon.filter(function (m) { return m.until > state.el; });
   }
   function flagState(cfg, now) {
     var n = nClasses(cfg);
     return {
       v: 1, mode: 'flag', status: 'ready', el: 0, last: now || 0, seq: 0,
       inst: zeros(n, 0), teams: {}, fl: cfg.fl.map(function (f) { return { by: [], first: null, said: !(f[4] > 0) }; }),
-      st: zeros(n, function () { return { att: 0, cor: 0, found: 0, first: 0, hint: 0 }; }), feed: []
+      st: zeros(n, function () { return { att: 0, cor: 0, found: 0, first: 0, hint: 0, mon: 0 }; }), feed: [],
+      mon: cfg.mon ? [] : null, ms: 0, mn: cfg.mon ? MON_FIRST : null, lg: cfg.mon ? Math.round(durMs(cfg) * 0.5) : null, rs: seedOf(cfg.g)
     };
   }
   function flagAdvance(cfg, state) {
@@ -1032,6 +1211,23 @@ var RULES = (function () {
     state.seq++;
     return { res: res, need: f ? FLAG_NEED[f[3]] : 1 };
   }
+  function flagCatch(cfg, state, a) {
+    var cls = a.cls | 0, st = state.st[cls], team = String(a.team || '').slice(0, 12), key = cls + ':' + team;
+    var qa = Math.max(1, Math.min(5, a.qa | 0 || 1)), qc = a.qc == null ? (a.ok ? 1 : 0) : Math.max(0, Math.min(qa, a.qc | 0));
+    flagJoin(cfg, state, cls, team);
+    st.att += qa; st.cor += qc; if (a.h) st.hint++;
+    if (!a.ok) { state.seq++; return { res: 'wrong' }; }
+    var mon = (state.mon || []).filter(function (m) { return m.id === (a.mon | 0); })[0];
+    if (!mon || mon.until <= state.el) { state.seq++; return { res: 'gone' }; }
+    var sp = monSpecies(mon.sp) || { r: 0 }, need = MON_NEED[sp.r];
+    if (mon.c.indexOf(key) >= 0) { state.seq++; return { res: 'already' }; }
+    if ((a.n | 0 || 1) < need) { state.seq++; return { res: 'more', need: need }; }
+    var pts = FMON_PTS[sp.r] * (a.h ? HINT_MUL : 1), t = state.teams[key];
+    mon.c.push(key); t.p += pts; t.m = (t.m || 0) + 1; state.inst[cls] += pts; st.mon++;
+    pushFeed(state, { t: state.el, c: cls, tm: team, i: -1, r: 'caught', sp: mon.sp, p: pts });
+    state.seq++;
+    return { res: 'caught', pts: pts, sp: mon.sp };
+  }
   /* 학생이 들어오면 0점 모둠으로 먼저 등록 (반 평균에 들어감) */
   function flagJoin(cfg, state, cls, team) {
     var key = (cls | 0) + ':' + String(team || '').slice(0, 12);
@@ -1040,12 +1236,13 @@ var RULES = (function () {
   }
   function flagView(cfg, s) {
     var sc = flagScores(cfg, s);
-    var teams = Object.keys(s.teams).map(function (k) { var t = s.teams[k]; return { key: k, c: t.c, t: t.t, p: t.p, n: t.n, f: t.f }; })
+    var teams = Object.keys(s.teams).map(function (k) { var t = s.teams[k]; return { key: k, c: t.c, t: t.t, p: t.p, n: t.n, f: t.f, m: t.m || 0 }; })
       .sort(function (a, b) { return b.p - a.p || b.f - a.f; });
     return {
       state: s, mode: 'flag', scores: sc.avg, sums: sc.sum, nteams: sc.n, teams: teams,
       flags: cfg.fl.map(function (f, i) { return { i: i, x: f[0], y: f[1], s: f[2], g: f[3], on: flagOn(cfg, s, i), by: s.fl[i].by, first: s.fl[i].first }; }),
-      left: Math.max(0, durMs(cfg) - s.el), mons: [], boost: zeros(nClasses(cfg), false), owned: zeros(nClasses(cfg), 0), rate: zeros(nClasses(cfg), 0), final: false, ev: null
+      left: Math.max(0, durMs(cfg) - s.el),
+      mons: s.status === 'live' && s.mon ? monsAlive(s).map(function (m) { var p = monPos(m, s.el); return { id: m.id, sp: m.sp, x: p.x, y: p.y, t: m.t, until: m.until, c: m.c, i: -1 }; }) : [], boost: zeros(nClasses(cfg), false), owned: zeros(nClasses(cfg), 0), rate: zeros(nClasses(cfg), 0), final: false, ev: null
     };
   }
   function flagAwards(cfg, state) {
@@ -1064,6 +1261,7 @@ var RULES = (function () {
     bestTeam('p', '최고 모둠', '점');
     bestTeam('f', '첫 발견왕', '개 먼저 찾음');
     bestTeam('n', '깃발 수집왕', '개 찾음');
+    if (cfg.mon) bestTeam('m', '몬스터 박사', '마리 잡음');
     best(state.st.map(function (s) { return s.att >= 5 ? s.cor / s.att : 0; }), '정답률', '', function (x) { return Math.round(x * 100) + '%'; });
     return out;
   }
@@ -1215,7 +1413,7 @@ var RULES = (function () {
     var dt = Math.max(0, now - state.last);
     state.last = now;
     var end = durMs(cfg);
-    if (isFlag(cfg)) { state.el = Math.min(end, state.el + dt); if (state.el >= end) state.status = 'ended'; flagAdvance(cfg, state); return state; }
+    if (isFlag(cfg)) { state.el = Math.min(end, state.el + dt); if (state.el >= end) state.status = 'ended'; flagAdvance(cfg, state); stepMonstersF(cfg, state); return state; }
     while (dt > 0 && state.el < end) {
       var bounds = [end];
       var fs = finalStart(cfg); if (state.el < fs) bounds.push(fs);
@@ -1258,6 +1456,7 @@ var RULES = (function () {
     if (isFlag(cfg)) {
       if (cls < 0 || cls >= nClasses(cfg)) return { res: 'bad' };
       if (a.kind === 'join') return flagJoin(cfg, state, cls, a.team);
+      if (a.kind === 'catch') return flagCatch(cfg, state, a);
       if (a.kind !== 'flag' || (a.flag | 0) < 0 || (a.flag | 0) >= cfg.fl.length) return { res: 'bad' };
       return flagAct(cfg, state, a);
     }
@@ -1386,6 +1585,7 @@ var RULES = (function () {
     CATCHUP_GAP: CATCHUP_GAP, CATCHUP_MIN: CATCHUP_MIN, CATCHUP_MUL: CATCHUP_MUL, HINT_MUL: HINT_MUL,
     neighbors: neighbors, fusePairs: fusePairs, need: need, catchup: catchup, layout: layout,
     FLAG_PTS: FLAG_PTS, FLAG_FIRST: FLAG_FIRST, FLAG_NEED: FLAG_NEED, FLAG_REACH: FLAG_REACH, isFlag: isFlag, placeFlags: placeFlags, flagOn: flagOn,
+    inPoly: inPoly, edgeDist: edgeDist, inArea: inArea, outdoorOk: outdoorOk, inBuilding: inBuilding, qrFlags: qrFlags, isQR: isQR, qrIndex: qrIndex, monPos: monPos, FMON_PTS: FMON_PTS,
     MONSTERS: MONSTERS, MON_PTS: MON_PTS, MON_NEED: MON_NEED, MON_LIFE: MON_LIFE, monSpecies: monSpecies, monNeed: monNeed, monsAlive: monsAlive, cellAtXY: cellAtXY,
     _tune: function (o) { if (o.gap != null) CATCHUP_GAP = o.gap; if (o.min != null) CATCHUP_MIN = o.min; if (o.mul != null) CATCHUP_MUL = o.mul; }, // 균형 시험용
     newState: newState, advance: advance, act: act, control: control, fireEvent: fireEvent,
@@ -1411,7 +1611,7 @@ var BOTS = (function () {
   /* 깃발 찾기 모드용 실력 (모드마다 따로 맞춤: 가상 학생 시험에서 '보통'이 비등하도록) */
   var LVF = {
     easy: { think: [20, 30], acc: 0.58, name: '쉬움' },
-    normal: { think: [14, 22], acc: 0.68, name: '보통' },
+    normal: { think: [13, 20], acc: 0.70, name: '보통' },
     hard: { think: [12, 19], acc: 0.76, name: '어려움' }
   };
   function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -1502,21 +1702,38 @@ var BOTS = (function () {
     return false;
   }
   /* 깃발 찾기 모드: 아직 우리가 못 찾은 깃발 중 점수·거리를 따져 가장 좋은 곳으로 */
-  function flagOk(cfg, st, b, i) { return R.flagOn(cfg, st, i) && st.fl[i].by.indexOf(b + ':') < 0; }
+  function flagOk(cfg, st, b, i) { return R.flagOn(cfg, st, i) && !R.isQR(cfg.fl[i]) && st.fl[i].by.indexOf(b + ':') < 0; }
+  function fmonOk(st, b, id) { return (st.mon || []).some(function (m) { return m.id === id && m.until > st.el && m.c.indexOf(b + ':') < 0; }); }
   function planFlag(cfg, st, bot, b) {
-    var best = null, bestS = -1e9;
+    var best = null, bestS = -1e9, bestMon = null;
+    // 근처 몬스터(40m 안)도 노림: 움직이니 다가가면서 계속 위치를 고침
+    (st.mon || []).forEach(function (m) {
+      if (m.until <= st.el + 20000 || m.c.indexOf(b + ':') >= 0) return;
+      var p = R.monPos(m, st.el), d = Math.hypot(p.x - bot.x, p.y - bot.y); if (d > 40) return;
+      var sp = R.monSpecies(m.sp) || { r: 0 }, sc = R.FMON_PTS[sp.r] / 5 - (R.MON_NEED[sp.r] - 1) * 1.5 - d / 12 + Math.random() * 1.5;
+      if (sc > bestS) { bestS = sc; bestMon = m.id; }
+    });
     cfg.fl.forEach(function (f, i) {
       if (!flagOk(cfg, st, b, i)) return;
       var d = Math.hypot(f[0] - bot.x, f[1] - bot.y), pts = R.FLAG_PTS[f[3]] + (st.fl[i].first == null ? R.FLAG_FIRST[f[3]] : 0);
       var sc = pts / 5 - (R.FLAG_NEED[f[3]] - 1) * 1.5 - d / 12 + Math.random() * 1.5;
-      if (sc > bestS) { bestS = sc; best = i; }
+      if (sc > bestS) { bestS = sc; best = i; bestMon = null; }
     });
+    if (bestMon != null) return { mon: bestMon, x: bot.x, y: bot.y };
     if (best == null) return null;
     var f = cfg.fl[best], a = Math.random() * Math.PI * 2, r = Math.random() * 5;
     return { flag: best, x: f[0] + Math.cos(a) * r, y: f[1] + Math.sin(a) * r };
   }
   function stepFlag(cfg, st, bot, b, lv, now, dt) {
     if (bot.busy > now) return false;
+    if (bot.solving && bot.plan.mon) {
+      bot.solving = false;
+      var id = bot.plan.mon, mn = bot.nd || 1; bot.plan = null; bot.busy = now + 1200;
+      if (!fmonOk(st, b, id)) return false;
+      var qm = 0; while (qm < mn && Math.random() < lv.acc) qm++;
+      R.act(cfg, st, { cls: b, team: '', kind: 'catch', mon: id, ok: qm >= mn, n: qm, qa: qm >= mn ? mn : qm + 1, qc: qm }, now);
+      return true;
+    }
     if (bot.solving) {
       bot.solving = false;
       var i = bot.plan.flag, nd = bot.nd || 1; bot.plan = null; bot.busy = now + 1200;
@@ -1526,7 +1743,13 @@ var BOTS = (function () {
       R.act(cfg, st, { cls: b, team: '', kind: 'flag', flag: i, ok: qc >= nd, n: qc, qa: qc >= nd ? nd : qc + 1, qc: qc }, now);
       return true;
     }
-    if (!bot.plan || !flagOk(cfg, st, b, bot.plan.flag)) { bot.plan = planFlag(cfg, st, bot, b); if (!bot.plan) { bot.busy = now + 2000; return false; } }
+    if (!bot.plan || (bot.plan.mon ? !fmonOk(st, b, bot.plan.mon) : !flagOk(cfg, st, b, bot.plan.flag))) { bot.plan = planFlag(cfg, st, bot, b); if (!bot.plan) { bot.busy = now + 2000; return false; } }
+    if (bot.plan.mon) {
+      var m = st.mon.filter(function (x) { return x.id === bot.plan.mon; })[0], mp = R.monPos(m, st.el), dm = Math.hypot(mp.x - bot.x, mp.y - bot.y), sm = bot.sp * dt;
+      if (dm <= 8) { var sp = R.monSpecies(m.sp) || { r: 0 }; bot.nd = R.MON_NEED[sp.r]; bot.solving = true; bot.busy = now + 1000 * rnd(lv.think[0], lv.think[1]) * bot.nd; }
+      else { bot.x += (mp.x - bot.x) / dm * sm; bot.y += (mp.y - bot.y) / dm * sm; }
+      return false;
+    }
     var d = Math.hypot(bot.plan.x - bot.x, bot.plan.y - bot.y), stp = bot.sp * dt;
     if (d <= stp) {
       bot.x = bot.plan.x; bot.y = bot.plan.y;
@@ -1711,15 +1934,59 @@ function zoneOf(cfg, x, y) {
   var c = Math.max(0, Math.min(ZC - 1, Math.floor((x + cfg.w / 2) / (cfg.w / ZC)))), r = Math.max(0, Math.min(ZR - 1, Math.floor((cfg.h / 2 - y) / (cfg.h / ZR))));
   return 'ABCDEF'[c] + (r + 1);
 }
-function inField(cfg, x, y) { return Math.abs(x) <= cfg.w / 2 && Math.abs(y) <= cfg.h / 2; }
+function inField(cfg, x, y) { return RULES.inArea(cfg, x, y); }
+function outDist(cfg, x, y) { return cfg.poly ? Math.round(RULES.edgeDist(cfg.poly, x, y)) : GEO.outside(cfg, x, y); }
+function bldAt(cfg, x, y) { var b = (cfg.bld || []).filter(function (b) { return RULES.inPoly(b[1], x, y); })[0]; return b ? b[0] : ''; }
+function centroid(P) { var x = 0, y = 0; P.forEach(function (p) { x += p[0]; y += p[1]; }); x /= P.length; y /= P.length; return labelPoint(P, x, y); }
+/* 오목한 모양이면 가운데가 바깥일 수 있어 안쪽에서 가장 가까운 점을 찾음 */
+function labelPoint(P, x, y) {
+  if (RULES.inPoly(P, x, y)) return [x, y];
+  var best = [x, y], bd = 1e9;
+  for (var dx = -60; dx <= 60; dx += 3) for (var dy = -60; dy <= 60; dy += 3) { var d = dx * dx + dy * dy; if (d < bd && RULES.inPoly(P, x + dx, y + dy) && RULES.edgeDist(P, x + dx, y + dy) > 4) { bd = d; best = [x + dx, y + dy]; } }
+  return best;
+}
+function pctX(cfg, x) { return (x + cfg.w / 2) / cfg.w * 100; }
+function pctY(cfg, y) { return (cfg.h / 2 - y) / cfg.h * 100; }
+/* 학교 활동 구역(다각형) 그림: 바깥은 흐리게, 실외는 모래색, 건물은 빗금, 스탠드는 줄무늬 */
+function buildArea(el, cfg) {
+  el.className = 'kfield poly'; el.style.gridTemplateColumns = ''; el.style.aspectRatio = cfg.w + ' / ' + cfg.h;
+  var pts = function (P) { return P.map(function (p) { return p[0] + ',' + (-p[1]); }).join(' '); }, z = cfg.st;
+  var h = '<svg class="farea" viewBox="' + (-cfg.w / 2) + ' ' + (-cfg.h / 2) + ' ' + cfg.w + ' ' + cfg.h + '" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs><pattern id="hatch-' + el.id + '" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#CBC1AE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#A99C83" stroke-width="1.6"/></pattern>' +
+    '<pattern id="stand-' + el.id + '" width="3" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10" fill="#D7E6E8"/><rect width="1.4" height="10" fill="#A9C6CB"/></pattern></defs>' +
+    '<rect x="' + (-cfg.w / 2) + '" y="' + (-cfg.h / 2) + '" width="' + cfg.w + '" height="' + cfg.h + '" fill="#D9DDCF"/>' +
+    '<polygon points="' + pts(cfg.poly) + '" fill="#E9D9B5" stroke="#9C7B3C" stroke-width="1.2" vector-effect="non-scaling-stroke"/>' +
+    (cfg.bld || []).map(function (b) { return '<polygon points="' + pts(b[1]) + '" fill="url(#hatch-' + el.id + ')" stroke="#8A7B63" stroke-width="1" vector-effect="non-scaling-stroke"/>'; }).join('') +
+    (z ? '<rect x="' + (z.x - z.w / 2) + '" y="' + (-(z.y + z.h / 2)) + '" width="' + z.w + '" height="' + z.h + '" fill="url(#stand-' + el.id + ')" stroke="#C9A43B" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>' : '');
+  for (var c = 1; c < ZC; c++) h += '<line x1="' + (-cfg.w / 2 + c * cfg.w / ZC) + '" x2="' + (-cfg.w / 2 + c * cfg.w / ZC) + '" y1="' + (-cfg.h / 2) + '" y2="' + (cfg.h / 2) + '" stroke="rgba(90,68,16,.14)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+  for (var r = 1; r < ZR; r++) h += '<line y1="' + (-cfg.h / 2 + r * cfg.h / ZR) + '" y2="' + (-cfg.h / 2 + r * cfg.h / ZR) + '" x1="' + (-cfg.w / 2) + '" x2="' + (cfg.w / 2) + '" stroke="rgba(90,68,16,.14)" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+  h += '</svg>';
+  for (c = 0; c < ZC; c++) h += '<span class="zl" style="left:calc(' + ((c + 0.5) / ZC * 100) + '% - 4px);top:2px">' + 'ABCDEF'[c] + '</span>';
+  for (r = 0; r < ZR; r++) h += '<span class="zl" style="left:3px;top:calc(' + ((r + 0.5) / ZR * 100) + '% - 7px)">' + (r + 1) + '</span>';
+  (cfg.lb || []).forEach(function (l) { h += '<span class="alb" style="left:' + pctX(cfg, l[1]) + '%;top:' + pctY(cfg, l[2]) + '%">' + esc(l[0]) + '</span>'; });
+  if (z) h += '<span class="alb st" style="left:' + pctX(cfg, z.x) + '%;top:' + pctY(cfg, z.y) + '%">스탠드 · 대기·출발</span>';
+  (cfg.bld || []).forEach(function (b, k) { var ct = centroid(b[1]); h += '<span class="alb bl" data-bld="' + k + '" style="left:' + pctX(cfg, ct[0]) + '%;top:' + pctY(cfg, ct[1]) + '%"><b>' + esc(b[0]) + '</b><i></i></span>'; });
+  el.innerHTML = h;
+  markBld(el, cfg, null, null);
+}
+/* 건물 표시에 QR 깃발 수(학생: 찾은 수) */
+function markBld(el, cfg, v, key) {
+  var qr = cfg.fl ? cfg.fl.map(function (f, i) { return i; }).filter(function (i) { return RULES.isQR(cfg.fl[i]); }) : [];
+  $$('#' + el.id + ' .alb.bl i').forEach(function (t) {
+    if (!qr.length) { t.textContent = '건물 안'; return; }
+    var got = v && key ? qr.filter(function (i) { return v.flags[i].by.indexOf(key) >= 0; }).length : -1;
+    t.textContent = 'QR 깃발 ' + qr.length + '개' + (got >= 0 ? ' · 찾음 ' + got : '');
+  });
+}
 function buildField(el, cfg) {
+  if (cfg.poly) return buildArea(el, cfg);
   el.className = 'kfield'; el.style.gridTemplateColumns = ''; el.style.aspectRatio = cfg.w + ' / ' + cfg.h;
   var h = '<div class="fin">';
   for (var c = 0; c < ZC; c++) h += '<span class="zl" style="left:calc(' + ((c + 0.5) / ZC * 100) + '% - 4px);top:3px">' + 'ABCDEF'[c] + '</span>';
   for (var r = 0; r < ZR; r++) h += '<span class="zl" style="left:4px;top:calc(' + ((r + 0.5) / ZR * 100) + '% - 7px)">' + (r + 1) + '</span>';
   el.innerHTML = h + '</div>';
 }
-function flagName(cfg, i) { var f = cfg.fl[i]; return (f[3] ? '금깃발 ' : '깃발 ') + (i + 1); }
+function flagName(cfg, i) { var f = cfg.fl[i]; if (!f) return '깃발'; if (RULES.isQR(f)) return 'QR 깃발(' + f[6] + ')'; return (f[3] ? '금깃발 ' : '깃발 ') + (i + 1); }
 function flagSvg(cfg, i, size) {
   var f = cfg.fl[i], sj = SUBJ[cfg.s[f[2]]] || { tint: '#ddd', a: '?' }, fill = f[3] ? '#F2C14E' : sj.tint;
   return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="9" cy="37" rx="6" ry="2" fill="#000" opacity=".2"/><rect x="7.5" y="4" width="3" height="33" rx="1.5" fill="#5A4410"/>' +
@@ -1731,6 +1998,7 @@ function renderFlags(ov, cfg, v, key, opt) {
   opt = opt || {};
   var flags = v ? v.flags : cfg.fl.map(function (f, i) { return { i: i, x: f[0], y: f[1], g: f[3], on: !f[3] || opt.all, by: [] }; });
   flags.forEach(function (f) {
+    if (RULES.isQR(cfg.fl[f.i])) return;
     var el = ov.querySelector('[data-f="' + f.i + '"]');
     if (!el) { el = document.createElement('i'); el.className = 'flg'; el.dataset.f = f.i; el.innerHTML = flagSvg(cfg, f.i, 34) + (opt.count ? '<span class="cnt"></span>' : ''); ov.appendChild(el); }
     el.hidden = !(f.on || opt.all);
@@ -1809,8 +2077,14 @@ var GEO = {
 };
 
 /* ---------------- 게임 설정 주고받기 ---------------- */
-function encodeCfg(c) { return b64e(JSON.stringify(c)); }
-function decodeCfg(s) { var c = JSON.parse(b64d(s)); if (!c || c.v !== 1 || !Array.isArray(c.m)) throw new Error('bad'); return c; }
+/* 링크·QR을 짧게: 학교 활동 구역은 이름만 담고(앱이 다시 채움), 깃발 찾기에는 땅따먹기 칸 배치를 빼고 보냄 */
+function encodeCfg(c) {
+  var o = JSON.parse(JSON.stringify(c));
+  if (o.area) ['c', 'w', 'h', 'r', 'poly', 'bld', 'st', 'lb'].forEach(function (k) { delete o[k]; });
+  if (o.mode === 'flag') { o.m = []; o.k = []; }
+  return b64e(JSON.stringify(o));
+}
+function decodeCfg(s) { var c = JSON.parse(b64d(s)); if (!c || c.v !== 1 || !Array.isArray(c.m)) throw new Error('bad'); if (c.area) withArea(c); return c; }
 function appBase() { return location.href.split('#')[0]; }
 function linkFor(kind, cfg) { return appBase() + '#' + kind + '=' + encodeCfg(cfg); }
 
@@ -2031,17 +2305,22 @@ function feedHTML(cfg, v) {
   }).join('');
 }
 function flagFeedTxt(cfg, f) {
-  var fd = cfg.fl[f.i] || [0, 0, 0, 0], sj = SUBJ[cfg.s[fd[2]]] || { n: '' }, nm = sj.n + ' ' + flagName(cfg, f.i);
+  var fd = cfg.fl[f.i] || [0, 0, 0, 0], sj = SUBJ[cfg.s[fd[2]]] || { n: '' }, nm = cfg.fl[f.i] ? sj.n + ' ' + flagName(cfg, f.i) : '';
+  if (f.r === 'legend') return '<b>전설 몬스터 ' + esc(monName(f.sp)) + ' 등장!</b> 실외 어딘가를 3분 동안 돌아다녀요 · 문제 2개 연속 +' + RULES.FMON_PTS[2] + '점';
+  if (f.r === 'caught') { var cn = cfg.cl[f.c][0] + (f.tm ? ' ' + f.tm : ''), csp = RULES.monSpecies(f.sp); return '<b style="color:' + cfg.cl[f.c][1] + '">' + esc(josa(cn, '이', '가')) + '</b> ' + (csp ? RAR[csp.r] + ' 몬스터 ' : '') + esc(monJosa(f.sp, '을', '를')) + ' 잡았어요 +' + f.p + '점'; }
   if (f.r === 'gold') return '<b>금깃발 ' + (f.i + 1) + ' 등장!</b> ' + zoneOf(cfg, fd[0], fd[1]) + ' 구역 · ' + esc(sj.n) + ' 어려운 문제 2개 연속 · +' + RULES.FLAG_PTS[1] + '점';
   if (f.r !== 'flag') return '';
   var name = cfg.cl[f.c][0] + (f.tm ? ' ' + f.tm : '');
-  return '<b style="color:' + cfg.cl[f.c][1] + '">' + esc(josa(name, '이', '가')) + '</b> ' + esc(josa(nm, '을', '를')) + ' 찾았어요 +' + f.p + '점' + (f.b ? ' <span class="boost">첫 발견</span>' : '');
+  return '<b style="color:' + cfg.cl[f.c][1] + '">' + esc(josa(name, '이', '가')) + '</b> ' + esc(josa(nm, '을', '를', RULES.isQR(fd) ? fd[6] : null)) + ' 찾았어요 +' + f.p + '점' + (f.b ? ' <span class="boost">첫 발견</span>' : '');
 }
 function flagLegend(cfg) {
   var h = cfg.s.map(function (k) { var s = SUBJ[k]; return '<span><i class="sw" style="background:' + s.tint + ';border:1px solid #C4AE88"></i>' + esc(s.n) + ' 깃발</span>'; }).join('');
   h += '<span>깃발: 문제 1개 · +' + RULES.FLAG_PTS[0] + '점, 처음 찾은 모둠 +' + RULES.FLAG_FIRST[0] + '</span>';
   if (cfg.fl.some(function (f) { return f[3]; })) h += '<span><i class="sw" style="background:#F2C14E;border:1px solid #C4AE88"></i>금깃발: 게임 중간에 나타남 · 어려운 문제 2개 연속 · +' + RULES.FLAG_PTS[1] + '점, 처음 +' + RULES.FLAG_FIRST[1] + '</span>';
   h += '<span>깃발에서 ' + RULES.FLAG_REACH + 'm 안으로 가면 문제를 풀 수 있어요 · 모둠마다 깃발 하나에 한 번</span>';
+  if (cfg.fl.some(RULES.isQR)) h += '<span><i class="sw" style="background:repeating-linear-gradient(45deg,#CBC1AE 0 3px,#A99C83 3px 5px)"></i>건물 안 QR 깃발: 카드를 찍거나 코드 4글자 넣기</span>';
+  if (cfg.mon) h += '<span>돌아다니는 몬스터: 10m 안에서 문제를 맞히면 잡기 · 일반 +' + RULES.FMON_PTS[0] + ', 희귀 +' + RULES.FMON_PTS[1] + '(2문제), 전설 +' + RULES.FMON_PTS[2] + '</span>';
+  if (cfg.poly) h += '<span>흐린 곳(차도·주차장·다른 건물)은 활동 구역 밖이에요</span>';
   return h;
 }
 function awardWho(cfg, a) {
@@ -2059,12 +2338,20 @@ var D = null; // 만드는 중인 게임 설정
    흙 운동장: 가로(동서) 88.0m × 세로(남북) 68.5m, 북쪽이 위, 기울기 0°
    st: 대기·출발 구역 = 북쪽 스탠드 (운동장 가운데 기준 동쪽 1.1m·북쪽 39.7m, 92.6m × 10.7m) */
 var SCHOOL = { c: [35.176754, 126.885651], w: 88, h: 68.5, r: 0, st: { x: 1.1, y: 39.7, w: 92.6, h: 10.7 } };
+/* 학교 활동 구역 (2026-11-27, 선생님이 브이월드에 그린 다각형: 차도·주차 공간 제외)
+   운동장·스탠드 + 북쪽 건물과 건물 앞 마당 + 둘을 잇는 보도·건널목. 브이월드 측정 거리와 1% 안으로 맞춤.
+   좌표는 이 구역 바깥 네모의 가운데 기준 m(동쪽 +x, 북쪽 +y). 운동장은 SCHOOL과 같은 자리.
+   건물 안은 GPS 대신 QR 깃발 */
+var AREA = {c: [35.177196, 126.884917], w: 239, h: 182, poly: [[-115, 49], [-111, 16], [0, 16], [5, -4], [-3, -10], [-3, -49], [14, -64], [21, -65], [23, -81], [110, -87], [115, -2], [21, -5], [22, -56], [0, -42], [7, -3], [3, 86], [-54, 87], [-52, 51]], bld: [["북쪽 건물", [[-115, 49], [-114, 33], [5, 33], [3, 86], [-54, 87], [-52, 51]]]], st: {x: 67.9, y: -9.5, w: 92.6, h: 10.7}, lb: [["운동장", 67, -55], ["건물 앞 마당", -58, 25], ["보도", -8, -25]]};
+var QR_PLACES = ['북쪽 건물 1층 ①', '북쪽 건물 1층 ②', '북쪽 건물 2층 ①', '북쪽 건물 2층 ②', '북쪽 건물 3층 ①', '북쪽 건물 3층 ②', '북쪽 건물 ⑦', '북쪽 건물 ⑧', '북쪽 건물 ⑨', '북쪽 건물 ⑩', '북쪽 건물 ⑪', '북쪽 건물 ⑫'];
+/* 활동 구역을 cfg에 넣기 */
+function withArea(cfg) { cfg.area = 's1'; cfg.c = AREA.c.slice(); cfg.w = AREA.w; cfg.h = AREA.h; cfg.r = 0; cfg.poly = AREA.poly; cfg.bld = AREA.bld; cfg.st = AREA.st; cfg.lb = AREA.lb; return cfg; }
 function defaultDraft() {
   return {
-    title: '교과 대륙 거점전', ncls: 3, names: [], dur: 20, prot: 120, sx: 2,
+    title: '교과 대륙 거점전', ncls: 3, names: [], dur: 30, prot: 120, sx: 2,
     subj: ED.subj ? subjOrder(ED.def || ED.subj) : ['kor', 'eng', 'math', 'sci', 'hist', 'hanja'],
     c: SCHOOL.c.slice(), w: SCHOOL.w, h: SCHOOL.h, r: SCHOOL.r, st: JSON.parse(JSON.stringify(SCHOOL.st)), C: 5, R: ED.subj ? 5 : 3, m: null, k: null,
-    csv: '', oc: false, url: '', key: '', mon: true, mode: 'flag', fn: 12, fg: true, fseed: uid(6)
+    csv: '', oc: false, url: '', key: '', mon: true, mode: 'flag', fn: 16, fg: true, fseed: uid(6), area: 'poly', qn: 6, qp: QR_PLACES.slice(0, 6).join('\n')
   };
 }
 /* 대기·출발 구역 안인가 (GPS 오차를 생각해 둘레 5m 여유) */
@@ -2074,35 +2361,51 @@ function draftCfg(gid) {
   var names = [];
   for (var i = 0; i < D.ncls; i++) names.push([(D.names[i] || (i + 1) + '반').slice(0, 10), CLASS_COLORS[i]]);
   var cfg = { v: 1, t: D.title || '교과 대륙 거점전', g: gid || '', u: D.url || '', c: [+(+D.c[0]).toFixed(6), +(+D.c[1]).toFixed(6)], w: +D.w, h: +D.h, r: +D.r, R: +D.R, C: +D.C, s: D.subj.slice(), m: D.m.slice(), k: D.k.slice(), cl: names, d: +D.dur, p: +D.prot, sx: +D.sx, oc: D.oc ? 1 : 0, mon: D.mon === false ? 0 : 1, st: D.st || null };
-  if (D.mode === 'flag') { var fn = +D.fn || 12; cfg.mode = 'flag'; cfg.mon = 0; cfg.fs = D.fseed; cfg.fl = RULES.placeFlags(cfg, fn, D.fg ? Math.max(2, Math.round(fn / 4)) : 0, D.fseed || 'flags'); }
+  if (D.mode === 'flag') {
+    var fn = +D.fn || 12; cfg.mode = 'flag'; cfg.fs = D.fseed;
+    if (D.area !== 'field') withArea(cfg);
+    cfg.fl = RULES.placeFlags(cfg, fn, D.fg ? Math.max(2, Math.round(fn / 4)) : 0, D.fseed || 'flags');
+    if (cfg.poly && +D.qn > 0) cfg.fl = cfg.fl.concat(RULES.qrFlags(cfg, qrPlaces(+D.qn), gid || D.fseed, fn % cfg.s.length));
+  }
   return cfg;
 }
 function saveDraft() { LS.set('kd_draft3', D); }
+function qrPlaces(n) { var a = String(D.qp || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean); for (var i = a.length; i < n; i++) a.push(QR_PLACES[i] || ('QR 깃발 ' + (i + 1))); return a.slice(0, n); }
 
 function openSetup(fromCfg) {
   D = LS.get('kd_draft3', null) || defaultDraft();
   if (ED.subj && D.subj.some(function (k) { return ED.subj.indexOf(k) < 0; })) D = defaultDraft();
   if (fromCfg) {
     D = Object.assign(defaultDraft(), { title: fromCfg.t, ncls: fromCfg.cl.length, names: fromCfg.cl.map(function (x) { return x[0]; }), dur: fromCfg.d, prot: fromCfg.p, sx: fromCfg.sx, subj: fromCfg.s.slice(), c: fromCfg.c.slice(), w: fromCfg.w, h: fromCfg.h, r: fromCfg.r, C: fromCfg.C, R: fromCfg.R, m: fromCfg.m.slice(), k: fromCfg.k.slice(), oc: !!fromCfg.oc, url: fromCfg.u, key: D.key || '', csv: D.csv || '', mon: !!fromCfg.mon, st: fromCfg.st || null, mode: fromCfg.mode === 'flag' ? 'flag' : 'land' });
-    if (fromCfg.mode === 'flag') { D.fn = fromCfg.fl.filter(function (f) { return !f[3]; }).length; D.fg = fromCfg.fl.some(function (f) { return f[3]; }); D.fseed = fromCfg.fs || uid(6); }
+    if (fromCfg.mode === 'flag') {
+      var gpsF = fromCfg.fl.filter(function (f) { return !RULES.isQR(f); }), qrF = fromCfg.fl.filter(RULES.isQR);
+      D.fn = gpsF.filter(function (f) { return !f[3]; }).length; D.fg = gpsF.some(function (f) { return f[3]; }); D.fseed = fromCfg.fs || uid(6);
+      D.area = fromCfg.poly ? 'poly' : 'field'; D.qn = qrF.length; D.qp = qrF.map(function (f) { return f[6]; }).join('\n');
+      if (fromCfg.poly) { var dd = defaultDraft(); D.c = dd.c; D.w = dd.w; D.h = dd.h; D.r = dd.r; }
+    }
   }
   if (!D.mode) D.mode = 'land';
   if (!D.fn) { D.fn = 12; D.fg = true; } if (!D.fseed) D.fseed = uid(6);
+  if (!D.area) D.area = 'poly'; if (D.qn == null) { D.qn = 6; D.qp = QR_PLACES.slice(0, 6).join('\n'); }
   if (!D.m || D.m.length !== D.R * D.C) { var L = autoLayout(D.R, D.C, D.subj.length); D.m = L.m; D.k = L.k; }
   show('scr-setup');
   $('#s-title').value = D.title;
   $('#s-ncls').innerHTML = [2, 3, 4, 5, 6].map(function (n) { return '<option value="' + n + '">' + n + '개 반</option>'; }).join(''); $('#s-ncls').value = D.ncls;
-  $('#s-dur').innerHTML = [10, 15, 20, 25, 30, 40].map(function (n) { return '<option value="' + n + '">' + n + '분</option>'; }).join(''); $('#s-dur').value = D.dur;
+  $('#s-dur').innerHTML = [10, 15, 20, 25, 30, 35, 40].map(function (n) { return '<option value="' + n + '">' + n + '분</option>'; }).join(''); $('#s-dur').value = D.dur;
   $('#s-prot').value = D.prot; $('#s-sx').value = D.sx; $('#s-mon').checked = D.mon !== false; $('#s-st').checked = !!D.st;
   $('#s-cols').innerHTML = [2, 3, 4, 5, 6, 7, 8].map(function (n) { return '<option>' + n + '</option>'; }).join('');
   $('#s-rows').innerHTML = [2, 3, 4, 5, 6].map(function (n) { return '<option>' + n + '</option>'; }).join('');
   $('#s-csv').value = D.csv || ''; $('#s-oc').checked = !!D.oc; $('#s-url').value = D.url || ''; $('#s-key').value = D.key || '';
-  $('#s-fn').value = D.fn; $('#s-fg').checked = !!D.fg;
+  if (!$('#s-fn').querySelector('option[value="' + D.fn + '"]')) D.fn = 16;
+  $('#s-fn').value = D.fn; $('#s-fg').checked = !!D.fg; $('#s-qn').value = D.qn; $('#s-qp').value = D.qp || '';
   renderClsNames(); renderSubj(); syncFieldInputs(); renderSetupGrid(); renderQCount(); markMode(); initMap();
 }
 function markMode() {
   var fl = D.mode === 'flag';
-  $('#scr-setup').classList.toggle('m-flag', fl); $('#scr-setup').classList.toggle('m-land', !fl);
+  $('#scr-setup').classList.toggle('m-flag', fl); $('#scr-setup').classList.toggle('m-land', !fl); $('#scr-setup').classList.toggle('a-poly', D.area !== 'field');
+  $$('#s-area [data-v]').forEach(function (b) { var on = b.dataset.v === (D.area || 'poly'); b.setAttribute('aria-pressed', on); b.style.background = on ? '#EFE8DA' : ''; });
+  var g = +D.dur, intro = 5, wrap = Math.max(5, 45 - intro - g);
+  $('#s-lesson').innerHTML = g + intro > 40 ? '<b>45분 수업에는 게임 ' + (40 - intro) + '분 이하를 권해요.</b> 도입 5분과 정리 5분 이상이 필요해요.' : '<b>45분 수업 흐름</b> · 도입 ' + intro + '분(스탠드 집합, 규칙 안내) → 게임 ' + g + '분 → 정리 ' + wrap + '분(큰 화면 시상, 틀린 문제 다시 풀기)';
   $$('#s-mode [data-v]').forEach(function (b) { var on = b.dataset.v === D.mode; b.setAttribute('aria-pressed', on); b.style.background = on ? '#EFE8DA' : ''; });
   $('#s-modetxt').textContent = fl ? '운동장 곳곳에 화면 속 가상 깃발이 놓여요. 모둠별로 깃발을 찾아가 그 과목 문제를 맞히면 점수를 받고, 가장 먼저 찾은 모둠은 보너스를 받아요. 반 점수는 그 반 모둠 점수의 평균이라 모둠 수가 달라도 공평해요.'
     : '운동장을 칸으로 나눠 과목 대륙을 만들고, 문제를 맞혀 칸을 차지하고 빼앗아요. 차지한 땅이 1분마다 점수를 만들어요.';
@@ -2112,11 +2415,11 @@ function renderFlagSetup() {
   var cfg = draftCfg('');
   buildField($('#s-field'), cfg); $('#s-fov').innerHTML = '';
   renderFlags($('#s-fov'), cfg, null, null, { all: true });
-  var n = cfg.fl.length, g = cfg.fl.filter(function (f) { return f[3]; }).length, mn = 1e9;
-  cfg.fl.forEach(function (a, i) { cfg.fl.forEach(function (b, j) { if (j > i) mn = Math.min(mn, Math.hypot(a[0] - b[0], a[1] - b[1])); }); });
+  var G = cfg.fl.filter(function (f) { return !RULES.isQR(f); }), nq = cfg.fl.length - G.length, n = G.length, g = G.filter(function (f) { return f[3]; }).length, mn = 1e9;
+  G.forEach(function (a, i) { G.forEach(function (b, j) { if (j > i) mn = Math.min(mn, Math.hypot(a[0] - b[0], a[1] - b[1])); }); });
   var el = $('#s-finfo'); el.className = 'note' + (mn < 10 ? ' warn' : '');
-  el.textContent = '깃발 ' + (n - g) + '개' + (g ? ' + 금깃발 ' + g + '개' : '') + ' · 가장 가까운 두 깃발 사이 약 ' + Math.round(mn) + 'm' +
-    (mn < 10 ? ' — 깃발이 너무 붙어 있어요. 깃발 수를 줄여 주세요.' : ' · 과목: ' + cfg.s.map(function (k) { return SUBJ[k].n + ' ' + cfg.fl.filter(function (f, i) { return cfg.s[f[2]] === k; }).length; }).join(', '));
+  el.textContent = '실외 깃발 ' + (n - g) + '개' + (g ? ' + 금깃발 ' + g + '개' : '') + (nq ? ' + 건물 안 QR 깃발 ' + nq + '개' : '') + ' · 가장 가까운 두 실외 깃발 사이 약 ' + Math.round(mn) + 'm' +
+    (mn < 10 ? ' — 깃발이 너무 붙어 있어요. 깃발 수를 줄여 주세요.' : ' · 과목: ' + cfg.s.map(function (k) { return SUBJ[k].n + ' ' + cfg.fl.filter(function (f) { return cfg.s[f[2]] === k; }).length; }).join(', '));
 }
 function renderClsNames() {
   var h = '';
@@ -2169,26 +2472,41 @@ function initMap() {
     MAP.tiles.osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 20, maxNativeZoom: 19, attribution: '© OpenStreetMap' });
     MAP.tiles.sat.addTo(MAP.map);
     MAP.layer = L.layerGroup().addTo(MAP.map);
-    drawField();
+    drawField(); fitMap();
   }).catch(function () { $('#s-mapfail').hidden = false; $('#s-map').hidden = true; });
+}
+function fitMap() {
+  if (!MAP.map || !window.L) return;
+  var cfg = draftCfg('');
+  if (cfg.poly) MAP.map.fitBounds(window.L.latLngBounds(cfg.poly.map(function (p) { return GEO.latlng(cfg, p[0], p[1]); })), { padding: [16, 16] });
+  else MAP.map.setView(cfg.c, 18);
 }
 function drawField() {
   if (!MAP.map || !window.L) return;
   var L = window.L, cfg = draftCfg('');
   MAP.layer.clearLayers();
-  var hw = cfg.w / 2, hh = cfg.h / 2;
-  var corners = [[-hw, hh], [hw, hh], [hw, -hh], [-hw, -hh]].map(function (p) { return GEO.latlng(cfg, p[0], p[1]); });
-  L.polygon(corners, { color: '#FFFDF8', weight: 2, fillColor: '#FFD54A', fillOpacity: 0.12 }).addTo(MAP.layer);
+  var hw = cfg.w / 2, hh = cfg.h / 2, ll = function (p) { return GEO.latlng(cfg, p[0], p[1]); };
+  var corners = [[-hw, hh], [hw, hh], [hw, -hh], [-hw, -hh]].map(ll);
+  if (cfg.poly) {
+    // 학교 활동 구역: 다각형과 건물(QR 깃발)
+    L.polygon(cfg.poly.map(ll), { color: '#FFD54A', weight: 3, fillColor: '#FFD54A', fillOpacity: 0.15 }).addTo(MAP.layer);
+    (cfg.bld || []).forEach(function (b) {
+      L.polygon(b[1].map(ll), { color: '#FFFDF8', weight: 2, dashArray: '5 4', fillColor: '#8A7B63', fillOpacity: 0.35 }).addTo(MAP.layer);
+      var nq = cfg.fl ? cfg.fl.filter(RULES.isQR).length : 0;
+      L.marker(ll(centroid(b[1])), { interactive: false, icon: L.divIcon({ className: '', html: '<div style="transform:translate(-50%,-50%);display:inline-block;background:#FFFDF8;border-radius:8px;padding:2px 8px;font-weight:900;font-size:13px;color:#1F1B16;white-space:nowrap">' + esc(b[0]) + (nq ? ' · QR 깃발 ' + nq + '개' : '') + '</div>' }) }).addTo(MAP.layer);
+    });
+  } else L.polygon(corners, { color: '#FFFDF8', weight: 2, fillColor: '#FFD54A', fillOpacity: 0.12 }).addTo(MAP.layer);
   var FL = RULES.isFlag(cfg), GC = FL ? ZC : cfg.C, GR = FL ? ZR : cfg.R, lineOpt = FL ? { color: '#FFFDF8', weight: 1, opacity: 0.5, dashArray: '4 4' } : { color: '#FFFDF8', weight: 1.5, opacity: 0.9 };
   for (var c = 1; c < GC; c++) { var x = -hw + c * cfg.w / GC; L.polyline([GEO.latlng(cfg, x, hh), GEO.latlng(cfg, x, -hh)], lineOpt).addTo(MAP.layer); }
   for (var r = 1; r < GR; r++) { var y = hh - r * cfg.h / GR; L.polyline([GEO.latlng(cfg, -hw, y), GEO.latlng(cfg, hw, y)], lineOpt).addTo(MAP.layer); }
   if (FL) cfg.fl.forEach(function (f, i) {
+    if (RULES.isQR(f)) return;
     L.marker(GEO.latlng(cfg, f[0], f[1]), { interactive: false, icon: L.divIcon({ className: '', html: '<div style="transform:translate(-9px,-32px);width:34px;height:34px">' + flagSvg(cfg, i, 34) + '</div>' }) }).addTo(MAP.layer);
     L.circle(GEO.latlng(cfg, f[0], f[1]), { radius: RULES.FLAG_REACH, color: f[3] ? '#F2C14E' : '#FFFDF8', weight: 1, opacity: 0.8, fillOpacity: 0.08, interactive: false }).addTo(MAP.layer);
   });
   for (var c = 1; !FL && c < cfg.C; c++) { var x = -hw + c * cfg.w / cfg.C; L.polyline([GEO.latlng(cfg, x, hh), GEO.latlng(cfg, x, -hh)], { color: '#FFFDF8', weight: 1.5, opacity: 0.9 }).addTo(MAP.layer); }
   for (var r = 1; !FL && r < cfg.R; r++) { var y = hh - r * cfg.h / cfg.R; L.polyline([GEO.latlng(cfg, -hw, y), GEO.latlng(cfg, hw, y)], { color: '#FFFDF8', weight: 1.5, opacity: 0.9 }).addTo(MAP.layer); }
-  L.polyline([corners[0], corners[1]], { color: '#E53935', weight: 6 }).addTo(MAP.layer);
+  if (!cfg.poly) L.polyline([corners[0], corners[1]], { color: '#E53935', weight: 6 }).addTo(MAP.layer);
   if (cfg.st) {
     var z = cfg.st, zc = [[z.x - z.w / 2, z.y + z.h / 2], [z.x + z.w / 2, z.y + z.h / 2], [z.x + z.w / 2, z.y - z.h / 2], [z.x - z.w / 2, z.y - z.h / 2]].map(function (p) { return GEO.latlng(cfg, p[0], p[1]); });
     L.polygon(zc, { color: '#F2C14E', weight: 2, dashArray: '6 4', fillColor: '#F2C14E', fillOpacity: 0.25 }).addTo(MAP.layer);
@@ -2199,6 +2517,7 @@ function drawField() {
     var lk = cellLook(cfg, i);
     if (lk.ab) L.marker(GEO.latlng(cfg, cx, cy), { interactive: false, icon: L.divIcon({ className: '', html: '<div style="transform:translate(-50%,-50%);display:inline-block;background:' + (cfg.m[i] >= 0 ? lk.bg : '#FFFDF8') + ';border-radius:8px;padding:1px 6px;font-weight:900;font-size:13px;color:#1F1B16;white-space:nowrap">' + esc(lk.ab) + '</div>' }) }).addTo(MAP.layer);
   }
+  if (cfg.poly) return;
   var m = L.marker(cfg.c, { draggable: true, title: '운동장 가운데 (끌어서 옮기기)' }).addTo(MAP.layer);
   m.on('dragend', function () { var p = m.getLatLng(); D.c = [p.lat, p.lng]; syncFieldInputs(); drawField(); saveDraft(); });
 }
@@ -2208,7 +2527,7 @@ function bindSetup() {
   $('#s-title').addEventListener('input', function (e) { D.title = e.target.value; saveDraft(); });
   $('#s-ncls').addEventListener('change', function (e) { D.ncls = +e.target.value; renderClsNames(); saveDraft(); });
   $('#s-clsnames').addEventListener('input', function (e) { var i = e.target.dataset.cn; if (i != null) { D.names[+i] = e.target.value; saveDraft(); } });
-  $('#s-dur').addEventListener('change', function (e) { D.dur = +e.target.value; saveDraft(); });
+  $('#s-dur').addEventListener('change', function (e) { D.dur = +e.target.value; saveDraft(); markMode(); drawField(); });
   $('#s-prot').addEventListener('change', function (e) { D.prot = +e.target.value; saveDraft(); });
   $('#s-sx').addEventListener('change', function (e) { D.sx = +e.target.value; saveDraft(); });
   $('#s-mon').addEventListener('change', function (e) { D.mon = e.target.checked; saveDraft(); });
@@ -2229,6 +2548,9 @@ function bindSetup() {
   $('#s-fn').addEventListener('change', function (e) { D.fn = +e.target.value; saveDraft(); renderFlagSetup(); drawField(); });
   $('#s-fg').addEventListener('change', function (e) { D.fg = e.target.checked; saveDraft(); renderFlagSetup(); drawField(); });
   $('#s-fshuf').addEventListener('click', function () { D.fseed = uid(6); saveDraft(); renderFlagSetup(); drawField(); });
+  $('#s-area').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; D.area = b.dataset.v; saveDraft(); markMode(); drawField(); fitMap(); });
+  $('#s-qn').addEventListener('change', function (e) { D.qn = +e.target.value; if (D.qn > 0) { $('#s-qp').value = qrPlaces(D.qn).join('\n'); D.qp = $('#s-qp').value; } saveDraft(); renderFlagSetup(); });
+  $('#s-qp').addEventListener('input', function (e) { D.qp = e.target.value; saveDraft(); });
   num('#s-lat', null, function (v) { D.c = [v, D.c[1]]; if (MAP.map) MAP.map.setView(D.c); });
   num('#s-lng', null, function (v) { D.c = [D.c[0], v]; if (MAP.map) MAP.map.setView(D.c); });
   num('#s-w', 'w', function (v) { D.w = Math.max(20, Math.min(400, v)); });
@@ -2308,6 +2630,29 @@ function openShare(cfg) {
   $('#sh-mode').innerHTML = cfg.u ? '<b>실시간 연결 모드</b> · 학생은 휴대폰으로 QR을 찍어 들어오고, 큰 화면에서 ‘시작’을 누르면 게임이 시작돼요.'
     : '<b>연습 모드</b> · 이 컴퓨터(같은 브라우저)의 탭끼리만 연결돼요. 학생 화면에서는 칸을 눌러 그 자리로 이동해요. 학생 휴대폰으로 하려면 ‘설치와 사용 안내’대로 실시간 연결 주소를 만들어 주세요.';
   qrInto($('#sh-qr-p'), lp); qrInto($('#sh-qr-b'), lb);
+  var qf = (cfg.fl || []).map(function (f, i) { return i; }).filter(function (i) { return RULES.isQR(cfg.fl[i]); });
+  $('#sh-qrf').hidden = !qf.length;
+  if (qf.length) $('#sh-qrf').innerHTML = '<h2 style="font-size:20px">건물 안 QR 깃발 ' + qf.length + '개</h2>' +
+    '<p class="muted">카드를 인쇄해 적어 둔 곳에 붙이세요(A4 한 장에 2장). 이 게임에서만 쓰는 코드라, 게임을 새로 만들면 카드도 새로 뽑아야 해요.' + (cfg.u ? '' : ' <b>연습 모드 게임은 QR이 이 컴퓨터 주소를 가리켜요.</b> 학생 휴대폰에서는 카드의 코드 4글자를 넣어 시험해 보세요.') + '</p>' +
+    '<div class="qrlist">' + qf.map(function (i) { var f = cfg.fl[i]; return '<div><b>' + esc(f[6]) + '</b><span class="muted">' + esc(SUBJ[cfg.s[f[2]]].n) + '</span><code>' + f[7] + '</code></div>'; }).join('') + '</div>' +
+    '<div class="row"><button class="btn pri" id="sh-print" type="button">QR 카드 인쇄</button></div>';
+  $('#sh-lesson').hidden = !RULES.isFlag(cfg);
+  if (RULES.isFlag(cfg)) $('#sh-lesson').innerHTML = '<b>45분 수업 흐름</b> · 도입 5분: 스탠드에 모여 QR로 입장, 규칙 안내 카드 → 게임 ' + cfg.d + '분: 큰 화면에서 ‘시작’ → 정리 ' + Math.max(5, 40 - cfg.d) + '분: 큰 화면 시상, 학생 화면 ‘틀린 문제 다시 풀어 보기’';
+}
+/* QR 깃발 카드 인쇄 (A4 한 장에 2장) */
+function printQR(cfg) {
+  var qf = cfg.fl.map(function (f, i) { return i; }).filter(function (i) { return RULES.isQR(cfg.fl[i]); }), pr = $('#print');
+  var go = function () {
+    pr.innerHTML = qf.map(function (i) {
+      var f = cfg.fl[i], sj = SUBJ[cfg.s[f[2]]], url = appBase() + '#k=' + cfg.g + '.' + f[7], img = '';
+      try { var q = window.qrcode(0, 'M'); q.addData(url); q.make(); img = '<img alt="QR" src="' + q.createDataURL(8, 2) + '">'; } catch (e) {}
+      return '<div class="qcard">' + img + '<div><div class="t">QR 깃발 · ' + esc(cfg.t) + '</div><div class="pl">' + esc(f[6]) + '</div><div class="sj" style="background:' + sj.tint + '">' + esc(sj.n) + ' 문제</div>' +
+        '<div class="cd">' + f[7] + '</div><div class="hw">휴대폰 게임 화면의 ‘QR 찍기 · 코드 넣기’를 누르고<br>QR을 찍거나 위 코드 4글자를 넣으세요.<br>맞히면 +' + RULES.FLAG_PTS[0] + '점, 가장 먼저 찾은 모둠은 +' + RULES.FLAG_FIRST[0] + '점 더!</div></div></div>';
+    }).join('');
+    pr.hidden = false;
+    setTimeout(function () { window.print(); }, 300);
+  };
+  if (window.qrcode) go(); else loadScript(LIB.qr).then(go).catch(go);
 }
 function bindShare() {
   $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var i = $(b.dataset.copy); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(function () { toast('복사했어요.'); }).catch(function () { document.execCommand('copy'); toast('복사했어요.'); }); }); });
@@ -2315,6 +2660,7 @@ function bindShare() {
   $('#sh-open-b').addEventListener('click', function () { window.open($('#sh-link-b').value, '_blank'); });
   $('#sh-export').addEventListener('click', function () { var g = (LS.get('kd_games', []).filter(function (x) { return x.g === SHARE.g; })[0]) || {}; download('거점전-' + SHARE.t + '.json', JSON.stringify({ kind: 'kd-game', cfg: SHARE, qs: g.qs || [] }, null, 1), 'application/json'); });
   $('#sh-edit').addEventListener('click', function () { openSetup(SHARE); });
+  $('#sh-qrf').addEventListener('click', function (e) { if (e.target.id === 'sh-print') printQR(SHARE); });
 }
 
 /* 첫 화면 */
@@ -2334,7 +2680,10 @@ function startSolo() {
   var subj = subjOrder(['kor', 'hist', 'hanja', SO.fourth]), L = autoLayout(5, 5, 4), dur = +SO.dur;
   var cfg = { v: 1, t: '혼자 체험', g: 'solo' + uid(4), u: '', c: SCHOOL.c.slice(), w: SCHOOL.w, h: SCHOOL.h, r: SCHOOL.r, st: SCHOOL.st, R: 5, C: 5, s: subj, m: L.m, k: L.k,
     cl: [['나', CLASS_COLORS[0]], ['컴퓨터 1', CLASS_COLORS[1]], ['컴퓨터 2', CLASS_COLORS[2]]], d: dur, p: 90, sx: 2, fm: dur <= 8 ? 2 : 3, oc: 0, mon: 1 };
-  if (SO.mode === 'flag') { cfg.mode = 'flag'; cfg.mon = 0; cfg.fl = RULES.placeFlags(cfg, dur <= 8 ? 12 : 16, dur <= 8 ? 3 : 4, cfg.g); }
+  if (SO.mode === 'flag') {
+    cfg.mode = 'flag'; cfg.mon = 1; withArea(cfg);
+    cfg.fl = RULES.placeFlags(cfg, dur <= 8 ? 12 : 16, dur <= 8 ? 3 : 4, cfg.g).concat(RULES.qrFlags(cfg, ['북쪽 건물 1층', '북쪽 건물 2층', '북쪽 건물 3층'], cfg.g, 1));
+  }
   var sync = new MemorySync({ cfg: cfg, qs: [], state: RULES.newState(cfg, Date.now()) });
   var evs = shuffle(eventsFor(cfg)), ms = dur * 60000;
   startPlayer(cfg, { sync: sync, speed: +SO.speed, lvKey: SO.lv, bots: BOTS.make(cfg, +SO.speed), evAt: [{ at: ms * 0.35, id: evs[0] }, { at: ms * 0.68, id: evs[1] }] });
@@ -2419,7 +2768,7 @@ function bindPlayer() {
     var cfg = P.cfg, cellBtn = e.target.closest('.kcell'), x, y;
     if (e.detail === 0 && cellBtn) { var ct = cellCenter(cfg, +cellBtn.dataset.i); x = ct.x; y = ct.y; }
     else {
-      var r = $('#p-grid').getBoundingClientRect(), pad = 6;
+      var r = $('#p-grid').getBoundingClientRect(), pad = 6 * (P.zoom && cfg.poly ? ZOOM : 1);
       var fx = Math.max(0.01, Math.min(0.99, (e.clientX - r.left - pad) / (r.width - 2 * pad)));
       var fy = Math.max(0.01, Math.min(0.99, (e.clientY - r.top - pad) / (r.height - 2 * pad)));
       x = -cfg.w / 2 + fx * cfg.w; y = cfg.h / 2 - fy * cfg.h;
@@ -2434,6 +2783,12 @@ function bindPlayer() {
   $('#p-act').addEventListener('click', openQuizFor);
   $('#q-opts').addEventListener('click', function (e) { var b = e.target.closest('.opt'); if (b && !b.disabled) answer(+b.dataset.o); });
   $('#p-monbox').addEventListener('click', function (e) { var b = e.target.closest('#p-catch'); if (b && !b.disabled) openCatch(+b.dataset.mon); });
+  $('#p-zoom').addEventListener('click', function () { if (!P) return; P.zoom = !P.zoom; applyZoom(); });
+  $('#p-qrbox').addEventListener('click', function (e) { var b = e.target.closest('#p-qr'); if (b && !b.disabled) openQR(); });
+  $('#qr-ok').addEventListener('click', function () { var c = parseQR($('#qr-code').value) || $('#qr-code').value.trim().toUpperCase(); tryQR(c); });
+  $('#qr-code').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#qr-ok').click(); });
+  $('#qr-close').addEventListener('click', closeQR);
+  $('#qrm').addEventListener('click', function (e) { if (e.target.id === 'qrm') closeQR(); });
   $('#p-dex').addEventListener('click', openDex);
   $('#q-close').addEventListener('click', closeQuiz);
   $('#q-hint').addEventListener('click', useHint);
@@ -2459,9 +2814,11 @@ function enterPlay() {
   if (FL) buildField($('#p-grid'), cfg); else buildGrid($('#p-grid'), cfg, { tap: P.practice, min: 44 });
   $('#p-grid').style.cursor = FL && P.practice ? 'pointer' : '';
   $('#p-ov').innerHTML = '';
-  $('#p-stz').hidden = !cfg.st; $('#p-gbox').classList.toggle('hasz', !!cfg.st);
+  $('#p-stz').hidden = !cfg.st || !!cfg.poly; $('#p-gbox').classList.toggle('hasz', !!cfg.st && !cfg.poly);
   $('#p-legend').innerHTML = FL ? flagLegend(cfg) : legendHTML(cfg);
-  $('#p-dex').hidden = !cfg.mon; if (FL) $('#p-monbox').hidden = true;
+  $('#p-zoom').hidden = !cfg.poly; P.zoom = false;
+  $('#p-dex').hidden = !cfg.mon; $('#p-monbox').hidden = true; $('#p-qrbox').hidden = true; $('#p-qrbox').dataset.h = '';
+  if (!P.solo) LS.set('kdc:' + cfg.g, encodeCfg(cfg)); // QR을 카메라 앱으로 찍어 다시 열릴 때 쓰려고
   if (!FL) { $('#p-l1').textContent = '우리 반 점수'; $('#p-l2').textContent = '순위'; $('#p-l3').textContent = '분당 점수'; }
   if (FL && !P.solo) { P.joinAt = Date.now(); P.S.sync.act({ cls: P.cls, team: P.team, kind: 'join' }).then(function (j) { P.S.take(j); renderPlay(); }).catch(function () {}); }
   $('#p-solo').hidden = !P.solo;
@@ -2539,7 +2896,7 @@ function renderDots(v) {
   var pos = function (el, x, y) {
     el.style.left = Math.max(-6, Math.min(106, (x + cfg.w / 2) / cfg.w * 100)) + '%';
     // 운동장 북쪽(스탠드 대기 구역)에 있으면 판 위 띠 안에 그림
-    if (cfg.st && y > cfg.h / 2) { var z = cfg.st, f = Math.max(0, Math.min(1, (z.y + z.h / 2 - y) / z.h)); el.style.top = (-44 + f * 30) + 'px'; }
+    if (cfg.st && !cfg.poly && y > cfg.h / 2) { var z = cfg.st, f = Math.max(0, Math.min(1, (z.y + z.h / 2 - y) / z.h)); el.style.top = (-44 + f * 30) + 'px'; }
     else el.style.top = Math.max(-6, Math.min(106, (cfg.h / 2 - y) / cfg.h * 100)) + '%';
   };
   var get = function (id, cls, txt) { var el = document.getElementById(id); if (!el) { el = document.createElement('i'); el.id = id; el.className = cls; el.textContent = txt || ''; ov.appendChild(el); } return el; };
@@ -2550,8 +2907,21 @@ function renderDots(v) {
   md.hidden = !showMe; if (showMe) pos(md, P.pos.x, P.pos.y);
   if (cfg.mon) renderMons(ov, cfg, v, monKey(), P.nearMon);
   if (RULES.isFlag(cfg) && v) renderFlags(ov, cfg, v, monKey(), { near: P.nearFlag });
+  applyZoom();
+}
+var ZOOM = 2.4;
+function applyZoom() {
+  var gb = $('#p-gbox'), zw = $('#p-zw'), on = !!(P && P.zoom && P.cfg.poly);
+  gb.classList.toggle('zoomed', on); gb.style.setProperty('--z', ZOOM);
+  $('#p-zoom').textContent = on ? '전체 보기' : '내 주변 크게';
+  if (!on) { zw.style.transform = ''; return; }
+  var cfg = P.cfg, W = zw.offsetWidth, H = zw.offsetHeight, p = P.pos || { x: 0, y: 0 }, pad = 6;
+  var mx = pad + (p.x + cfg.w / 2) / cfg.w * (W - 2 * pad), my = pad + (cfg.h / 2 - p.y) / cfg.h * (H - 2 * pad);
+  var tx = Math.max(W - ZOOM * W, Math.min(0, W / 2 - ZOOM * mx)), ty = Math.max(H - ZOOM * H, Math.min(0, H / 2 - ZOOM * my));
+  zw.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + ZOOM + ')';
 }
 /* 근처 몬스터: 잡을 수 있으면 잡기 버튼, 아니면 방향과 거리 */
+function monPts(cfg, r) { return (RULES.isFlag(cfg) ? RULES.FMON_PTS : RULES.MON_PTS)[r]; }
 function renderMonBox(v) {
   var cfg = P.cfg, box = $('#p-monbox');
   if (!cfg.mon || v.state.status !== 'live') { box.hidden = true; P.nearMon = null; return; }
@@ -2564,15 +2934,15 @@ function renderMonBox(v) {
     var can = list.filter(function (m) { return (p.cell >= 0 && m.i === p.cell) || m.d <= MON_REACH; })[0];
     P.nearMon = can ? can.id : null;
     if (can) {
-      var sp = RULES.monSpecies(can.sp), nd = RULES.MON_NEED[sp.r], cool = (P.coolMon[can.id] || 0) - Date.now();
+      var sp = RULES.monSpecies(can.sp), nd = RULES.MON_NEED[sp.r], cool = (P.coolMon[can.id] || 0) - Date.now(), mp = monPts(cfg, sp.r);
       h = '<div class="monbox">' + monSvg(can.sp, 72) + '<div class="stack" style="gap:4px;flex:1"><div><b style="font-size:19px">' + esc(monName(can.sp)) + '</b> <span class="rar r' + sp.r + '">' + RAR[sp.r] + '</span></div>' +
-        '<div style="font-size:15px;color:var(--sub)">' + esc(monSubj(sp)) + ' 문제 ' + nd + '개' + (nd > 1 ? '를 연속으로' : '를') + ' 맞히면 잡아요 · +' + RULES.MON_PTS[sp.r] + '점' + (can.until - v.state.el < 30000 ? ' · <b>곧 사라져요!</b>' : '') + '</div></div></div>' +
+        '<div style="font-size:15px;color:var(--sub)">' + esc(monSubj(sp)) + ' 문제 ' + nd + '개' + (nd > 1 ? '를 연속으로' : '를') + ' 맞히면 잡아요 · +' + mp + '점' + (can.until - v.state.el < 30000 ? ' · <b>곧 사라져요!</b>' : '') + '</div></div></div>' +
         '<button class="actbtn" id="p-catch" data-mon="' + can.id + '" style="background:#8A6514"' + (cool > 0 || P.busy || !P.QP ? ' disabled' : '') + '>' + (cool > 0 ? '다시 도전까지 ' + Math.ceil(cool / 1000) + '초' : '몬스터 잡기') + '</button>';
     } else if (list.length) {
       h = '<h2 style="font-size:17px">근처 몬스터</h2><div class="radar">' + list.slice(0, 3).map(function (m) {
         var sp = RULES.monSpecies(m.sp);
         return '<div>' + monSvg(m.sp, 30) + '<b>' + esc(monName(m.sp)) + '</b><span class="rar r' + sp.r + '">' + RAR[sp.r] + '</span><span>' + arrowTo(m.x - p.x, m.y - p.y) + ' ' + Math.round(m.d) + 'm</span><span class="muted">' + fmt(m.until - v.state.el) + '</span></div>';
-      }).join('') + '</div><p class="muted" style="font-size:14px">화살표는 판의 위쪽 기준이에요. 같은 칸이나 ' + MON_REACH + 'm 안으로 가면 잡을 수 있어요.</p>';
+      }).join('') + '</div><p class="muted" style="font-size:14px">화살표는 판의 위쪽 기준이에요. ' + (RULES.isFlag(cfg) ? '몬스터는 천천히 돌아다녀요. ' : '같은 칸이나 ') + MON_REACH + 'm 안으로 가면 잡을 수 있어요.</p>';
     } else h = '<p class="muted">지금은 잡을 몬스터가 없어요. 30초~1분마다 새로 나타나요.</p>';
   }
   if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
@@ -2580,7 +2950,7 @@ function renderMonBox(v) {
 function renderPlayFlag(v) {
   var cfg = P.cfg, key = monKey(), st = v.state.status, mine = v.teams.filter(function (t) { return t.key === key; })[0], my = mine || { p: 0, n: 0, f: 0 };
   if (!mine && !P.solo && st !== 'ended' && Date.now() - (P.joinAt || 0) > 8000) { P.joinAt = Date.now(); P.S.sync.act({ cls: P.cls, team: P.team, kind: 'join' }).then(function (j) { P.S.take(j); }).catch(function () {}); }
-  var onFlags = v.flags.filter(function (f) { return f.on; });
+  var onFlags = v.flags.filter(function (f) { return f.on; }), gps = onFlags.filter(function (f) { return !RULES.isQR(cfg.fl[f.i]); });
   $('#p-score').textContent = Math.round(my.p); $('#p-l1').textContent = P.solo ? '내 점수' : '우리 모둠 점수';
   $('#p-rank').textContent = rankOf(v, P.cls) + '위'; $('#p-l2').textContent = P.solo ? '순위' : '우리 반 순위';
   $('#p-rate').textContent = my.n + '/' + onFlags.length; $('#p-l3').textContent = '찾은 깃발';
@@ -2592,14 +2962,15 @@ function renderPlayFlag(v) {
   // 내 위치
   var pe = $('#p-pos'), p = P.pos, good = !!p && (P.practice || p.acc <= 35), inF = good && inField(cfg, p.x, p.y);
   if (P.solo && P.target) { var dd = Math.hypot(P.target.x - p.x, P.target.y - p.y); pe.className = 'note'; pe.textContent = (P.quiz ? '문제를 푸는 동안 멈춰 있어요. ' : '걸어가는 중… ') + '남은 거리 ' + Math.round(dd) + 'm (약 ' + Math.ceil(dd / P.solo.speed) + '초)'; }
-  else if (!p) { pe.className = 'note'; pe.textContent = P.practice ? '연습 모드 · 운동장을 눌러 그 자리로 가 보세요.' : '위치를 찾는 중…'; }
+  else if (!p) { pe.className = 'note'; pe.textContent = P.practice ? '연습 모드 · 지도를 눌러 그 자리로 가 보세요.' : '위치를 찾는 중…'; }
   else if (!good) { pe.className = 'note warn'; pe.textContent = '위치가 정확하지 않아요 (±' + Math.round(p.acc) + 'm). 하늘이 트인 곳에서 잠시 기다려 주세요.'; }
   else if (cfg.st && inStart(cfg, p.x, p.y, P.practice ? 0 : 5)) { pe.className = 'note ok'; pe.textContent = st === 'ready' ? '북쪽 스탠드(대기 구역)에 잘 왔어요. 선생님이 시작하면 운동장으로 들어가세요.' : '북쪽 스탠드(대기·출발 구역)예요. ' + (P.practice ? '운동장을 누르면 그 자리로 가요.' : '운동장으로 들어가 깃발을 찾으세요.'); }
   else if (cfg.st && st === 'ready') { pe.className = 'note warn'; pe.textContent = '시작 전에는 북쪽 스탠드(대기·출발 구역)에 모여 기다려요.'; }
-  else if (!inF) { pe.className = 'note warn'; pe.textContent = '운동장 밖이에요' + (P.practice ? '.' : ' (약 ' + GEO.outside(cfg, p.x, p.y) + 'm).'); }
+  else if (!inF) { pe.className = 'note warn'; pe.textContent = (cfg.poly ? '활동 구역 밖이에요(차도·주차장 등)' : '운동장 밖이에요') + (P.practice ? '.' : ' (약 ' + outDist(cfg, p.x, p.y) + 'm).'); }
+  else if (bldAt(cfg, p.x, p.y)) { pe.className = 'note ok'; pe.textContent = bldAt(cfg, p.x, p.y) + ' 안이에요. 건물 안에서는 GPS가 잘 안 잡히니 QR 깃발을 찾으세요.'; }
   else { pe.className = 'note ok'; pe.textContent = '지금 ' + zoneOf(cfg, p.x, p.y) + ' 구역' + (P.practice ? ' · 다른 곳을 누르면 그 자리로 가요.' : ' (오차 ±' + Math.round(p.acc) + 'm)'); }
-  // 가까운 깃발
-  var list = onFlags.filter(function (f) { return f.by.indexOf(key) < 0; }), near = null;
+  // 가까운 깃발 (GPS 깃발만, QR 깃발은 아래 카드)
+  var list = gps.filter(function (f) { return f.by.indexOf(key) < 0; }), near = null;
   if (good) {
     list.forEach(function (f) { f.d = Math.hypot(f.x - p.x, f.y - p.y); });
     list.sort(function (a, b) { return a.d - b.d; });
@@ -2608,7 +2979,7 @@ function renderPlayFlag(v) {
   P.nearFlag = near && st === 'live' ? near.i : null;
   var btn = $('#p-act'), info;
   if (st === 'ended') info = '<p class="muted">게임이 끝났어요.</p>';
-  else if (!list.length && onFlags.length) info = '<p style="font-size:17px"><b>보이는 깃발을 모두 찾았어요!</b> ' + (v.flags.some(function (f) { return !f.on; }) ? '곧 금깃발이 나타나요.' : '대단해요.') + '</p>';
+  else if (!list.length && gps.length) info = '<p style="font-size:17px"><b>실외 깃발을 모두 찾았어요!</b> ' + (v.flags.some(function (f) { return !f.on; }) ? '곧 금깃발이 나타나요.' : (v.flags.some(function (f) { return RULES.isQR(cfg.fl[f.i]) && f.by.indexOf(key) < 0; }) ? '건물 안 QR 깃발도 찾아보세요.' : '대단해요.')) + '</p>';
   else if (near && st === 'live') {
     var g = cfg.fl[near.i][3], sj = SUBJ[cfg.s[cfg.fl[near.i][2]]], first = near.first == null, cool = (P.coolFlag[near.i] || 0) - Date.now();
     info = '<div class="monbox">' + flagSvg(cfg, near.i, 64) + '<div class="stack" style="gap:4px;flex:1"><div><b style="font-size:19px">' + flagName(cfg, near.i) + '</b> · ' + esc(sj.n) + ' · ' + zoneOf(cfg, near.x, near.y) + '</div>' +
@@ -2623,8 +2994,28 @@ function renderPlayFlag(v) {
   }
   if (!(near && st === 'live')) { btn.disabled = true; btn.dataset.kind = ''; btn.textContent = st === 'ready' ? '시작을 기다려요' : '깃발로 가세요'; }
   if ($('#p-cell').dataset.h !== info) { $('#p-cell').dataset.h = info; $('#p-cell').innerHTML = info; }
+  renderQRBox(v);
+  if (cfg.mon) renderMonBox(v);
+  markBld($('#p-grid'), cfg, v, key);
   $('#p-feed').innerHTML = feedHTML(cfg, v);
   renderDots(v);
+}
+/* 건물 안 QR 깃발 카드 */
+function renderQRBox(v) {
+  if (P.pendingQR && v.state.status === 'live' && P.QP && !P.quiz) { var c = P.pendingQR; P.pendingQR = null; openQR(c); tryQR(c); }
+  var cfg = P.cfg, key = monKey(), box = $('#p-qrbox'), idx = cfg.fl.map(function (f, i) { return i; }).filter(function (i) { return RULES.isQR(cfg.fl[i]); });
+  if (!idx.length) { box.hidden = true; return; }
+  box.hidden = false;
+  var st = v.state.status, got = idx.filter(function (i) { return v.flags[i].by.indexOf(key) >= 0; }).length;
+  var h = '<h2 style="font-size:17px">건물 안 QR 깃발 · ' + got + '/' + idx.length + '</h2>' +
+    '<p class="muted" style="font-size:14px">' + esc((cfg.bld && cfg.bld[0] ? cfg.bld[0][0] : '건물') + ' 안 곳곳에 QR 카드가 붙어 있어요. 찍거나 카드 아래 코드를 넣으면 그 과목 문제가 나와요(+' + RULES.FLAG_PTS[0] + '점, 처음 찾으면 +' + RULES.FLAG_FIRST[0] + ').') + '</p>' +
+    '<div class="qrlist">' + idx.map(function (i) {
+      var f = cfg.fl[i], fv = v.flags[i], mine = fv.by.indexOf(key) >= 0;
+      return '<div>' + (mine ? '<span class="ok">✓</span>' : '<span>·</span>') + '<b>' + esc(f[6]) + '</b><span class="muted">' + esc(SUBJ[cfg.s[f[2]]].n) + (fv.first == null ? ' · 아직 아무도 못 찾음' : '') + '</span>' + (P.solo ? '<code title="혼자 체험에서만 보여요">' + f[7] + '</code>' : '') + '</div>';
+    }).join('') + '</div>' +
+    '<button class="actbtn" id="p-qr" type="button" style="background:#5A4410"' + (st !== 'live' || P.busy || !P.QP ? ' disabled' : '') + '>QR 찍기 · 코드 넣기</button>' +
+    (P.solo ? '<p class="muted" style="font-size:13px">혼자 체험: 지도에서 건물을 눌러 들어간 뒤, 위 코드를 넣어 보세요.</p>' : '');
+  if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
 }
 function actionFor(v, i) {
   var cfg = P.cfg, c = v.state.cells[i], now = Date.now();
@@ -2742,14 +3133,52 @@ function pickFlagQ(QP, key, gold, used) {
   for (var n = 0; n < tiers.length; n++) { var f = tiers[n].filter(function (q) { return !used[q.id]; }); if (f.length) return f[Math.floor(Math.random() * f.length)]; }
   tiers[0].forEach(function (q) { delete used[q.id]; }); return tiers[0][Math.floor(Math.random() * tiers[0].length)];
 }
+function startFlagQuiz(fi) {
+  if (!P.QP || P.quiz) return;
+  var g = P.cfg.fl[fi][3];
+  P.quiz = { kind: 'flag', flag: fi, gold: g, i: -1, need: RULES.FLAG_NEED[g], step: 0, qc: 0, sentA: 0, sentC: 0, hint: false, t0: Date.now(), done: true, next: false };
+  nextQuestion();
+}
+/* ---- QR 깃발: 카메라로 찍기(지원하는 휴대폰) 또는 코드 4글자 넣기 ---- */
+var QRS = { stream: null, timer: null };
+function qrSupported() { return 'BarcodeDetector' in window && navigator.mediaDevices && navigator.mediaDevices.getUserMedia; }
+function openQR(prefill) {
+  if (!P) return;
+  $('#qr-code').value = prefill || ''; $('#qr-msg').textContent = '';
+  $('#qr-tip').textContent = qrSupported() ? '카메라로 QR을 찍거나, 카드 아래 코드 4글자를 넣으세요.' : '이 휴대폰은 앱 안에서 QR을 찍을 수 없어요. 카드 아래 코드 4글자를 넣거나, 휴대폰 카메라 앱으로 QR을 찍으세요(게임이 다시 열려요).';
+  $('#qrm').hidden = false;
+  if (qrSupported() && !P.solo) startQRCam();
+  setTimeout(function () { $('#qr-code').focus(); }, 60);
+}
+function startQRCam() {
+  var det; try { det = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (stream) {
+    if ($('#qrm').hidden) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+    QRS.stream = stream; var vid = $('#qr-video'); vid.srcObject = stream; vid.play().catch(function () {}); $('#qr-cam').hidden = false;
+    QRS.timer = setInterval(function () {
+      if (vid.readyState < 2) return;
+      det.detect(vid).then(function (codes) { if (codes && codes[0]) { var c = parseQR(codes[0].rawValue); if (c) { $('#qr-code').value = c; tryQR(c); } } }).catch(function () {});
+    }, 350);
+  }).catch(function () { $('#qr-tip').textContent = '카메라를 쓸 수 없어요. 카드 아래 코드 4글자를 넣으세요.'; });
+}
+function stopQRCam() { if (QRS.timer) clearInterval(QRS.timer); QRS.timer = null; if (QRS.stream) QRS.stream.getTracks().forEach(function (t) { t.stop(); }); QRS.stream = null; $('#qr-cam').hidden = true; }
+function closeQR() { stopQRCam(); $('#qrm').hidden = true; }
+/* QR 내용: 게임 주소#k=게임번호.코드 또는 코드만 */
+function parseQR(txt) { txt = String(txt || ''); var m = txt.match(/#k=([^.&]+)\.([A-Za-z0-9]{4})/); if (m) return P && m[1] !== P.cfg.g ? '' : m[2].toUpperCase(); return /^[A-Za-z0-9]{4}$/.test(txt.trim()) ? txt.trim().toUpperCase() : ''; }
+function tryQR(code) {
+  var cfg = P.cfg, v = P.S.view(), i = RULES.qrIndex(cfg, code), msg = $('#qr-msg');
+  msg.style.color = 'var(--bad)';
+  if (!v || v.state.status !== 'live') { msg.textContent = '게임이 진행 중일 때만 쓸 수 있어요.'; return; }
+  if (i < 0) { msg.textContent = '이 게임의 코드가 아니에요. 다시 확인해 주세요.'; return; }
+  if (P.solo && !bldAt(cfg, P.pos.x, P.pos.y)) { msg.textContent = '혼자 체험: 먼저 지도에서 건물을 눌러 건물 안으로 들어가세요.'; return; }
+  if (v.flags[i].by.indexOf(monKey()) >= 0) { msg.textContent = '‘' + cfg.fl[i][6] + '’ 깃발은 우리 모둠이 이미 찾았어요.'; return; }
+  var cool = (P.coolFlag[i] || 0) - Date.now(); if (cool > 0) { msg.textContent = Math.ceil(cool / 1000) + '초 뒤에 다시 도전할 수 있어요.'; return; }
+  closeQR(); startFlagQuiz(i);
+}
 function openQuizFor() {
   var btn = $('#p-act'), kind = btn.dataset.kind, i = +btn.dataset.cell, v = P.S.view();
   if (!kind || !P.QP || !v) return;
-  if (kind === 'flag') {
-    var fi = +btn.dataset.flag, g = P.cfg.fl[fi][3];
-    P.quiz = { kind: 'flag', flag: fi, gold: g, i: -1, need: RULES.FLAG_NEED[g], step: 0, qc: 0, sentA: 0, sentC: 0, hint: false, t0: Date.now(), done: true, next: false };
-    nextQuestion(); return;
-  }
+  if (kind === 'flag') { startFlagQuiz(+btn.dataset.flag); return; }
   P.quiz = { i: i, kind: kind, need: RULES.need(P.cfg, v.state, i, P.cls, kind), step: 0, qc: 0, sentA: 0, sentC: 0, hint: false, t0: Date.now(), done: true, next: false };
   nextQuestion();
 }
@@ -2772,6 +3201,15 @@ function showQuestion(q, tag, what, prog) {
   setTimeout(function () { var b = $('#q-opts .opt'); if (b) b.focus(); }, 50);
 }
 function progHTML(done, total, label) { var h = ''; for (var n = 1; n <= total; n++) h += '<i' + (n <= done ? ' class="on"' : '') + '></i>'; return h + '<span>' + label + '</span>'; }
+/* 깃발 찾기의 전설 몬스터: 이 게임 과목 두 개를 섞은 융합 문제 → 없으면 어려운 문제 */
+function pickLegendQ(cfg, QP, used) {
+  var inG = {}; cfg.s.forEach(function (k) { inG[k] = 1; });
+  var fus = QP.fusion.filter(function (q) { return q.t && q.t.every(function (t) { return inG[t]; }); }), hard = [];
+  cfg.s.forEach(function (k) { if (QP.pool[k]) hard = hard.concat(QP.pool[k][2]); });
+  var tiers = [fus, hard].filter(function (t) { return t.length; }); if (!tiers.length) return pickSubject(QP, cfg.s[0], used);
+  for (var n = 0; n < tiers.length; n++) { var f = tiers[n].filter(function (q) { return !used[q.id]; }); if (f.length) return f[Math.floor(Math.random() * f.length)]; }
+  tiers[0].forEach(function (q) { delete used[q.id]; }); return tiers[0][Math.floor(Math.random() * tiers[0].length)];
+}
 function nextQuestion() {
   var Q = P.quiz, cfg = P.cfg; Q.step++;
   if (Q.kind === 'flag') {
@@ -2779,11 +3217,11 @@ function nextQuestion() {
     if (!fq) { P.quiz = null; $('#quiz').hidden = true; toast('이 깃발에 낼 문제가 없어요. 선생님께 알려 주세요.'); return; }
     P.used[fq.id] = 1; LS.set(P.solo ? 'kdu:solo' : 'kdu:' + cfg.g, P.used);
     Q.q = fq; Q.done = false; Q.next = false; Q.qHint = false;
-    showQuestion(fq, null, flagName(cfg, Q.flag) + (Q.gold ? ' · 어려운 문제' : '') + ' · ' + zoneOf(cfg, cfg.fl[Q.flag][0], cfg.fl[Q.flag][1]) + ' 구역', Q.need > 1 ? progHTML(Q.qc, Q.need, '문제 ' + Q.step + '/' + Q.need + ' · 모두 맞혀야 깃발을 얻어요') : '');
+    showQuestion(fq, null, RULES.isQR(cfg.fl[Q.flag]) ? 'QR 깃발 · ' + cfg.fl[Q.flag][6] : flagName(cfg, Q.flag) + (Q.gold ? ' · 어려운 문제' : '') + ' · ' + zoneOf(cfg, cfg.fl[Q.flag][0], cfg.fl[Q.flag][1]) + ' 구역', Q.need > 1 ? progHTML(Q.qc, Q.need, '문제 ' + Q.step + '/' + Q.need + ' · 모두 맞혀야 깃발을 얻어요') : '');
     return;
   }
   var pairs = pairKeys(cfg, Q.i), pair = (cfg.k[Q.i] || 0) >= 2 && pairs.length ? pairs[(Q.step - 1) % pairs.length] : null, q;
-  if (Q.kind === 'catch') { var msp = RULES.monSpecies(Q.sp); q = msp.s === '*' ? pickQuestion(cfg, P.QP, Q.i, 'claim', P.used, pair) : pickSubject(P.QP, msp.s, P.used); }
+  if (Q.kind === 'catch') { var msp = RULES.monSpecies(Q.sp); q = msp.s === '*' ? (RULES.isFlag(cfg) ? pickLegendQ(cfg, P.QP, P.used) : pickQuestion(cfg, P.QP, Q.i, 'claim', P.used, pair)) : pickSubject(P.QP, msp.s, P.used); }
   else q = pickQuestion(cfg, P.QP, Q.i, Q.kind, P.used, pair);
   if (!q) { P.quiz = null; $('#quiz').hidden = true; toast('이 칸에 낼 문제가 없어요. 선생님께 알려 주세요.'); return; }
   P.used[q.id] = 1; LS.set(P.solo ? 'kdu:solo' : 'kdu:' + cfg.g, P.used);
@@ -2850,7 +3288,7 @@ function submit(ok) {
         var csp = RULES.monSpecies(Q.sp); dexAdd(Q.sp); P.caught.push(Q.sp);
         $('#q-ex').textContent = ($('#q-ex').textContent ? $('#q-ex').textContent + '\n' : '') + '도감 · ' + (csp.f || monName(Q.sp));
         $('#q-ex').style.whiteSpace = 'pre-line';
-        $('#q-fb').textContent = monJosa(Q.sp, '을', '를') + ' 잡았어요! +' + (RULES.MON_PTS[csp.r] * (Q.hint ? 0.5 : 1)) + '점 · 도감에 등록했어요.';
+        $('#q-fb').textContent = monJosa(Q.sp, '을', '를') + ' 잡았어요! +' + (j.pts || monPts(P.cfg, csp.r) * (Q.hint ? 0.5 : 1)) + '점 · 도감에 등록했어요.';
       } else
       $('#q-fb').textContent = (RES_MSG[j.res] || '기록했어요.') + (hit && j.boost ? ' 역전 찬스로 바로 받는 점수 2배!' : '') + (hit && Q.hint ? ' (힌트를 써서 바로 받는 점수는 절반)' : '');
       $('#q-fb').style.color = hit ? 'var(--ok)' : 'var(--warn)';
@@ -2903,9 +3341,13 @@ function miniMap(cfg, o) {
   return h + '</svg>';
 }
 function flagMini(cfg, o) {
-  o = o || {}; var W = 260, H = Math.round(W * cfg.h / cfg.w), h = '<svg width="' + W + '" height="' + (H + 8) + '" viewBox="0 -4 ' + W + ' ' + (H + 8) + '"><rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#E9D9B5" stroke="#C4AE88" stroke-width="3"/>';
+  o = o || {}; var W = 260, H = Math.round(W * cfg.h / cfg.w), X = function (x) { return (x + cfg.w / 2) / cfg.w * W; }, Y = function (y) { return (cfg.h / 2 - y) / cfg.h * H; };
+  var pts = function (P) { return P.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); };
+  var h = '<svg width="' + W + '" height="' + (H + 8) + '" viewBox="0 -4 ' + W + ' ' + (H + 8) + '">' + (cfg.poly
+    ? '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#D9DDCF"/><polygon points="' + pts(cfg.poly) + '" fill="#E9D9B5" stroke="#9C7B3C" stroke-width="1.5"/>' + (cfg.bld || []).map(function (b) { return '<polygon points="' + pts(b[1]) + '" fill="#CBC1AE" stroke="#8A7B63"/>' + (o.qr ? '<text x="' + X(centroid(b[1])[0]) + '" y="' + (Y(centroid(b[1])[1]) + 5) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#1F1B16">QR</text>' : ''); }).join('')
+    : '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="10" fill="#E9D9B5" stroke="#C4AE88" stroke-width="3"/>');
   cfg.fl.forEach(function (f, i) {
-    if (f[3] && !o.gold) return;
+    if ((f[3] && !o.gold) || RULES.isQR(f)) return;
     var x = (f[0] + cfg.w / 2) / cfg.w * W, y = (cfg.h / 2 - f[1]) / cfg.h * H, sj = SUBJ[cfg.s[f[2]]], got = o.got && o.got.indexOf(i) >= 0;
     h += '<g opacity="' + (got ? 0.4 : 1) + '"><rect x="' + (x - 1) + '" y="' + (y - 18) + '" width="2.5" height="20" fill="#5A4410"/><path d="M' + (x + 1) + ' ' + (y - 18) + 'h14l-4 5 4 5h-14z" fill="' + (f[3] ? '#F2C14E' : sj.tint) + '" stroke="#1F1B16" stroke-width="1.2"/></g>';
     if (got) h += '<text x="' + (x + 8) + '" y="' + (y - 20) + '" font-size="13" font-weight="900" fill="#2E7556">✓</text>';
@@ -2919,10 +3361,15 @@ function rulesCards(cfg) {
       [['별빛 모둠', 40], ['해님 모둠', 25], ['구름 모둠', 10]].map(function (t, n) { return '<rect x="20" y="' + (14 + n * 28) + '" width="' + t[1] * 3.6 + '" height="20" rx="5" fill="' + CLASS_COLORS[0] + '" opacity="' + (1 - n * 0.2) + '"/><text x="' + (28 + t[1] * 3.6) + '" y="' + (29 + n * 28) + '" font-size="13" font-weight="700" fill="#1F1B16">' + t[0] + ' ' + t[1] + '</text>'; }).join('') +
       '<rect x="20" y="98" width="210" height="26" rx="8" fill="#FFFDF8" stroke="#D9CDB8"/><text x="125" y="116" text-anchor="middle" font-size="14" font-weight="900" fill="#1F1B16">우리 반 점수 = 평균 25점</text></svg>';
     var cards = [
-      { pic: flagMini(cfg, {}), h: '깃발을 찾아가요', t: '운동장 곳곳에 과목 깃발이 있어요. 화면 지도에 모든 깃발이 보이니 원하는 순서대로 찾아가면 돼요. 깃발에서 ' + RULES.FLAG_REACH + 'm 안으로 들어가면 ‘문제 풀기’ 버튼이 켜져요. 뛰지 말고 걸어요.' },
+      { pic: flagMini(cfg, {}), h: '깃발을 찾아가요', t: (cfg.poly ? '운동장과 북쪽 건물 앞 마당' : '운동장') + ' 곳곳에 과목 깃발이 있어요. 화면 지도에 모든 깃발이 보이니 원하는 순서대로 찾아가면 돼요. 깃발에서 ' + RULES.FLAG_REACH + 'm 안으로 들어가면 ‘문제 풀기’ 버튼이 켜져요. 뛰지 말고 걸어요.' + (cfg.poly ? ' 흐린 곳(차도·주차장)에는 들어가지 않아요.' : '') },
       { pic: flagMini(cfg, { me: [f0[0] - 4, f0[1] - 3] }), h: '문제를 맞히면 깃발 획득', t: '그 깃발 과목 문제를 맞히면 +' + RULES.FLAG_PTS[0] + '점. 그 깃발을 가장 먼저 찾은 모둠은 첫 발견 보너스 +' + RULES.FLAG_FIRST[0] + '점을 더 받아요. 다른 모둠이 이미 찾은 깃발도 우리 모둠은 받을 수 있어요(모둠마다 깃발 하나에 한 번). 틀리면 그 깃발은 20초 뒤에 다시 도전해요.' },
     ];
     if (hasGold) cards.push({ pic: flagMini(cfg, { gold: true, got: cfg.fl.map(function (f, i) { return f[3] ? -1 : i; }).filter(function (i) { return i >= 0 && i % 2 === 0; }) }), h: '금깃발이 나타나요', t: '게임 중간(40%, 70% 시점)에 금깃발이 나타나요. 어려운 문제 2개를 연속으로 맞혀야 하지만 +' + RULES.FLAG_PTS[1] + '점, 가장 먼저 찾으면 +' + RULES.FLAG_FIRST[1] + '점을 더 받아요. 큰 화면과 소식 칸에 위치가 나와요.' });
+    if (cfg.fl.some(RULES.isQR)) cards.push({ pic: flagMini(cfg, { qr: true }), h: '건물 안에는 QR 깃발', t: '건물 안에서는 GPS가 잘 안 잡혀요. 대신 복도 곳곳에 QR 카드가 붙어 있어요. 게임 화면의 ‘QR 찍기 · 코드 넣기’를 누르고 카드를 찍거나 카드 아래 코드 4글자를 넣으면 그 과목 문제가 나와요. 점수는 깃발과 같아요. 복도에서는 꼭 걸어요.' });
+    if (cfg.mon) {
+      var trioF = ['dragon', 'sphinx', 'hwa', 'cheongryong'].map(function (id, n) { return '<span style="display:inline-block;text-align:center;font-size:12px;font-weight:700">' + MONART.svg(id, n === 3 ? 72 : 60) + '<br>' + RAR[RULES.monSpecies(id).r] + '</span>'; }).join('');
+      cards.push({ pic: '<div class="row" style="gap:6px;justify-content:center;align-items:flex-end">' + trioF + '</div>', h: '돌아다니는 몬스터', t: '30초~1분마다 교과 몬스터가 나타나 실외를 천천히 돌아다녀요. 10m 안으로 다가가 그 과목 문제를 맞히면 잡아요. 일반 +' + RULES.FMON_PTS[0] + '점, 희귀는 2문제 연속 +' + RULES.FMON_PTS[1] + '점, 게임 절반쯤 나타나는 전설 몬스터는 2문제 연속 +' + RULES.FMON_PTS[2] + '점. 모둠마다 한 번씩 잡을 수 있고, 도감에 모여요.' });
+    }
     cards.push({ pic: scoreSvg, h: '반 점수는 모둠 평균', t: '우리 반 점수는 우리 반 모둠 점수의 평균이에요. 모둠 수가 달라도 공평하고, 모든 모둠이 골고루 찾아야 올라가요. 막히면 ‘힌트’로 틀린 보기 하나를 지울 수 있지만, 그 깃발 점수는 절반이 돼요.' });
     return cards;
   }
@@ -2990,7 +3437,7 @@ function startBoard(cfg) {
   var FL = RULES.isFlag(cfg);
   if (FL) buildField($('#b-grid'), cfg); else buildGrid($('#b-grid'), cfg, { tap: false, min: 72 });
   $('#b-ov').innerHTML = '';
-  $('#b-stz').hidden = !cfg.st; $('#b-gbox').classList.toggle('hasz', !!cfg.st);
+  $('#b-stz').hidden = !cfg.st || !!cfg.poly; $('#b-gbox').classList.toggle('hasz', !!cfg.st && !cfg.poly);
   $('#b-legend').innerHTML = FL ? flagLegend(cfg) : legendHTML(cfg);
   $('#b-evcard').hidden = FL;
   $('#b-events').innerHTML = eventsFor(cfg).map(function (id) { var e = RULES.EVENTS[id]; return '<button type="button" data-ev="' + id + '"><b>' + esc(e.name) + '</b>' + esc(e.effect) + '</button>'; }).join('');
@@ -3003,7 +3450,9 @@ function startBoard(cfg) {
   if (FL) $('#b-rules').innerHTML = '깃발에서 ' + RULES.FLAG_REACH + 'm 안으로 가서 그 과목 문제를 맞히면 깃발 획득 · 깃발 +' + RULES.FLAG_PTS[0] + '점, 금깃발 +' + RULES.FLAG_PTS[1] + '점(어려운 문제 2개 연속)' +
     '<br>그 깃발을 가장 먼저 찾은 모둠은 첫 발견 보너스 +' + RULES.FLAG_FIRST[0] + '(금깃발 +' + RULES.FLAG_FIRST[1] + ') · 모둠마다 깃발 하나에 한 번 · 순서는 자유' +
     '<br>반 점수 = 그 반 모둠 점수의 평균 (모둠 수가 달라도 공평) · 틀리면 그 깃발은 20초 뒤 다시 도전 · 힌트를 쓰면 그 깃발 점수 절반' +
-    (cfg.fl.some(function (f) { return f[3]; }) ? '<br>금깃발은 게임 40%·70% 시점에 나타나요.' : '');
+    (cfg.fl.some(function (f) { return f[3]; }) ? '<br>금깃발은 게임 40%·70% 시점에 나타나요.' : '') +
+    (cfg.fl.some(RULES.isQR) ? '<br>건물 안 QR 깃발: 카드를 찍거나 코드 4글자를 넣으면 문제 · 점수는 깃발과 같아요' : '') +
+    (cfg.mon ? '<br>돌아다니는 몬스터: 30초~1분마다 나타나 실외를 천천히 돌아다님 · 10m 안에서 문제를 맞히면 잡기(모둠마다 한 번) · 일반 +' + RULES.FMON_PTS[0] + ', 희귀 +' + RULES.FMON_PTS[1] + '(2문제), 전설 +' + RULES.FMON_PTS[2] + '(게임 절반쯤, 2문제)' : '');
   $('#b-keyrow').hidden = !cfg.u || !!B.S.sync.key;
   var poll = function () { B.S.refresh().then(renderBoard).catch(function () { renderBoard(); }); };
   poll(); B.S.sync.subscribe(poll);
@@ -3078,16 +3527,27 @@ function boardCtl(st) {
 function renderBoardFlag(v) {
   var cfg = B.cfg, st = v.state.status;
   renderFlags($('#b-ov'), cfg, v, null, { count: true });
+  if (cfg.mon) renderMons($('#b-ov'), cfg, v, null, null);
   $('#b-time').textContent = fmt(v.left);
   var ph = $('#b-phase'); ph.className = 'phase' + (st === 'live' ? ' live' : '');
   ph.textContent = st === 'ready' ? '시작 전' : st === 'paused' ? '일시 정지' : st === 'ended' ? '끝' : '진행 중';
   boardCtl(st);
   // 금깃발 알림 (나타난 뒤 40초)
   var gf = v.state.feed.filter(function (f) { return f.r === 'gold' && v.state.el - f.t < 40000; })[0];
+  var lgm = cfg.mon && st === 'live' ? v.mons.filter(function (m) { return RULES.monSpecies(m.sp).r === 2; })[0] : null;
   if (gf && st === 'live') {
     var fd = cfg.fl[gf.i], sj = SUBJ[cfg.s[fd[2]]];
     $('#b-banner').hidden = false;
     $('#b-banner').innerHTML = '<div class="row" style="gap:14px">' + flagSvg(cfg, gf.i, 84) + '<div><b>금깃발 ' + (gf.i + 1) + ' 등장!</b><div style="font-size:19px;margin-top:4px">' + zoneOf(cfg, fd[0], fd[1]) + ' 구역 · ' + esc(sj.n) + ' 어려운 문제 2개를 연속으로 맞히면 +' + RULES.FLAG_PTS[1] + '점, 가장 먼저 찾은 모둠은 +' + RULES.FLAG_FIRST[1] + '점 더</div></div></div>';
+  } else if (lgm) {
+    $('#b-banner').hidden = false;
+    $('#b-banner').innerHTML = '<div class="row" style="gap:14px">' + monSvg(lgm.sp, 84) + '<div><b>전설 몬스터 · ' + esc(monName(lgm.sp)) + '</b><div style="font-size:19px;margin-top:4px">지금 ' + zoneOf(cfg, lgm.x, lgm.y) + ' 구역 근처를 돌아다녀요! 문제 2개를 연속으로 맞히면 +' + RULES.FMON_PTS[2] + '점 · 남은 시간 ' + fmt(lgm.until - v.state.el) + '</div><div style="font-size:16px;opacity:.85;margin-top:4px">' + esc(RULES.monSpecies(lgm.sp).f) + '</div></div></div>';
+  } else if (st === 'ready') {
+    $('#b-banner').hidden = false;
+    $('#b-banner').innerHTML = '<b>오늘 수업 흐름 (45분)</b><div style="font-size:19px;margin-top:6px">① 도입 5분 · 북쪽 스탠드에 모여 QR로 입장, 규칙 안내 카드 보기 &nbsp; ② 게임 ' + cfg.d + '분 · 깃발' + (cfg.fl.some(RULES.isQR) ? '·건물 안 QR 깃발' : '') + (cfg.mon ? '·돌아다니는 몬스터' : '') + ' &nbsp; ③ 정리 ' + Math.max(5, 40 - cfg.d) + '분 · 시상, 틀린 문제 다시 풀기</div>';
+  } else if (st === 'ended') {
+    $('#b-banner').hidden = false;
+    $('#b-banner').innerHTML = '<b>정리 시간</b><div style="font-size:19px;margin-top:6px">스탠드에 모여 시상을 확인하고, 모둠마다 학생 화면의 ‘틀린 문제 다시 풀어 보기’로 복습해요.</div>';
   } else $('#b-banner').hidden = true;
   var on = v.flags.filter(function (f) { return f.on; });
   var order = cfg.cl.map(function (_, i) { return i; }).sort(function (a, b) { return v.scores[b] - v.scores[a]; });
@@ -3095,13 +3555,16 @@ function renderBoardFlag(v) {
   var h = order.map(function (c) {
     var s = v.state.st[c];
     return '<div class="sbrow"><div class="rk">' + rankOf(v, c) + '</div><div><div class="nm"><i class="sw" style="background:' + cfg.cl[c][1] + ';width:20px;height:20px"></i>' + esc(cfg.cl[c][0]) + '</div>' +
-      '<div class="sub">모둠 ' + v.nteams[c] + '개 · 합계 ' + v.sums[c] + '점 · 찾은 깃발 ' + s.found + '번 · 첫 발견 ' + s.first + '개</div>' +
+      '<div class="sub">모둠 ' + v.nteams[c] + '개 · 합계 ' + v.sums[c] + '점 · 찾은 깃발 ' + s.found + '번 · 첫 발견 ' + s.first + '개' + (cfg.mon ? ' · 몬스터 ' + (s.mon || 0) + '마리' : '') + '</div>' +
       '<div class="bar"><i style="width:' + (v.scores[c] / maxS * 100) + '%;background:' + cfg.cl[c][1] + '"></i></div></div><div class="pt">' + v.scores[c] + '<span style="font-size:13px;display:block;font-weight:700">모둠 평균</span></div></div>';
   }).join('');
   var top = v.teams.filter(function (t) { return t.p > 0; }).slice(0, 8);
   h += '<div class="card stack"><h2 style="font-size:18px">모둠 순위 · 깃발 ' + on.length + '개 중</h2>' + (top.length ? '<div class="tlist">' + top.map(function (t, n) {
-    return '<div><span class="r">' + (n + 1) + '</span><i class="sw" style="background:' + cfg.cl[t.c][1] + '"></i><b>' + esc(cfg.cl[t.c][0] + ' ' + (t.t || '')) + '</b><span class="muted">깃발 ' + t.n + '개' + (t.f ? ' · 첫 발견 ' + t.f : '') + '</span><span class="p">' + Math.round(t.p) + '점</span></div>';
+    return '<div><span class="r">' + (n + 1) + '</span><i class="sw" style="background:' + cfg.cl[t.c][1] + '"></i><b>' + esc(cfg.cl[t.c][0] + ' ' + (t.t || '')) + '</b><span class="muted">깃발 ' + t.n + '개' + (t.f ? ' · 첫 발견 ' + t.f : '') + (t.m ? ' · 몬스터 ' + t.m : '') + '</span><span class="p">' + Math.round(t.p) + '점</span></div>';
   }).join('') + '</div>' : '<p class="muted">아직 깃발을 찾은 모둠이 없어요. 들어온 모둠 ' + v.teams.length + '개</p>') + '</div>';
+  var qf = v.flags.filter(function (f) { return RULES.isQR(cfg.fl[f.i]); });
+  if (qf.length) h += '<div class="card stack"><h2 style="font-size:18px">건물 안 QR 깃발</h2><div class="qrlist">' + qf.map(function (f) { var fd = cfg.fl[f.i]; return '<div><b>' + esc(fd[6]) + '</b><span class="muted">' + esc(SUBJ[cfg.s[fd[2]]].n) + '</span><span>' + f.by.length + '모둠 찾음' + (f.first ? ' · 처음: ' + esc(cfg.cl[+f.first.split(':')[0]][0] + ' ' + f.first.split(':').slice(1).join(':')) : '') + '</span></div>'; }).join('') + '</div></div>';
+  markBld($('#b-grid'), cfg, null, null);
   if (st === 'ended') h = '<div class="card stack"><h2 style="font-size:22px">부문별 시상</h2>' + awardsHTML(cfg, RULES.awards(cfg, v.state)) + '<button class="btn sm" id="b-csv">결과 표 저장 (CSV)</button></div>' + h;
   if ($('#b-scores').dataset.h !== h) { $('#b-scores').dataset.h = h; $('#b-scores').innerHTML = h; }
   $('#b-feed').innerHTML = feedHTML(cfg, v);
@@ -3121,6 +3584,18 @@ function exportResults() {
 
 /* ---------------- 시작 ---------------- */
 function route() {
+  // 휴대폰 카메라 앱으로 QR 깃발을 찍어 열린 경우: 이 휴대폰에 저장된 게임·반·모둠으로 바로 이어서 문제를 냄
+  var k = /#k=([^.&]+)\.([A-Za-z0-9]{4})/.exec(location.hash);
+  if (k) {
+    var code = LS.get('kdc:' + k[1], null), me = LS.get('kdp:' + k[1], null), kc;
+    try { kc = code ? decodeCfg(code) : null; } catch (e) { kc = null; }
+    if (!kc) { renderHome(); toast('먼저 선생님이 준 게임 링크(QR)로 들어가 반과 모둠을 고른 뒤, QR 깃발을 다시 찍어 주세요.', 6000); return; }
+    try { history.replaceState(null, '', location.pathname + location.search + '#p=' + code); } catch (e) {}
+    startPlayer(kc);
+    if (me && P) { P.cls = me.cls; P.team = me.team || '모둠'; P.pendingQR = k[2].toUpperCase(); enterPlay(); }
+    else toast('반과 모둠을 고르고 들어간 뒤 QR 깃발을 다시 찍어 주세요.', 5000);
+    return;
+  }
   var m = /#([pb])=([A-Za-z0-9_-]+)/.exec(location.hash);
   if (m) {
     var cfg; try { cfg = decodeCfg(m[2]); } catch (e) { renderHome(); toast('링크가 잘렸거나 올바르지 않아요. 선생님께 다시 받아 주세요.', 4000); return; }
@@ -3144,7 +3619,7 @@ if (/claude/i.test(location.hostname) && window.top !== window.self) {
 bindHome(); bindSetup(); bindShare(); bindPlayer(); bindBoard(); bindRules();
 window.addEventListener('hashchange', function () { location.reload(); });
 route();
-window.__KD = { get P() { return P; }, get B() { return B; }, RULES: RULES, decodeCfg: decodeCfg, encodeCfg: encodeCfg, GEO: GEO, autoLayout: autoLayout, pickQuestion: pickQuestion, buildPool: buildPool, customFromText: customFromText, SCHOOL: SCHOOL, defaultDraft: defaultDraft };
+window.__KD = { get P() { return P; }, get B() { return B; }, RULES: RULES, decodeCfg: decodeCfg, encodeCfg: encodeCfg, GEO: GEO, autoLayout: autoLayout, pickQuestion: pickQuestion, buildPool: buildPool, customFromText: customFromText, SCHOOL: SCHOOL, AREA: AREA, withArea: withArea, defaultDraft: defaultDraft };
 })();
 </script>
 </body>
